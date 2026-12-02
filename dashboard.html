@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>MDARPAN 6.0 — Dashboard</title>
+<script src="assets/storage.js"></script>
+<script>
+  (function () {
+    var stored = window.MDarpanStorage.get('mdarpan-theme');
+    var theme = stored === 'light' || stored === 'dark' ? stored : (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+    document.documentElement.classList.toggle('dark', theme === 'dark');
+    document.documentElement.style.colorScheme = theme;
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Georama:ital,wdth,wght@0,75..125,100..900;1,75..125,100..900&display=swap" rel="stylesheet" />
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = { darkMode: 'class', theme: { extend: { fontFamily: { sans: ['Georama', 'sans-serif'], mono: ['Georama', 'sans-serif'] } } } };
+</script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+  body { font-family: 'Georama', sans-serif; font-stretch: semi-expanded; }
+  .sidebar-scroll::-webkit-scrollbar { display: none; }
+</style>
+</head>
+<body data-active-page="Dashboard" class="min-h-screen bg-slate-50 dark:bg-[#0a0714] transition-colors duration-300">
+  <div id="sidebar-mount"></div>
+
+  <div id="app-shell" class="min-h-screen flex flex-col transition-[margin] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]">
+    <div id="topbar-mount"></div>
+
+    <main class="flex-1 px-4 lg:px-6 pb-4 pt-[76px] lg:pt-[84px] min-h-0 flex flex-col">
+      <div id="page-content"></div>
+    </main>
+
+    <div id="footer-mount"></div>
+  </div>
+
+  <script src="assets/theme.js"></script>
+  <script src="assets/shell.js"></script>
+  <script src="assets/chatbot.js"></script>
+  <script src="assets/dashboard.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
