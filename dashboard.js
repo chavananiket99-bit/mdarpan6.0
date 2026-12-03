@@ -161,6 +161,7 @@
       day: "numeric",
       month: "long",
     });
+
     return `
       <div id="tour-welcome" class="col-span-12 lg:col-span-5 relative overflow-hidden rounded-2xl bg-gradient-to-br from-white via-rose-50 to-white dark:from-slate-900 dark:via-[#1a1030] dark:to-slate-900 border border-slate-200 dark:border-transparent shadow-[0_2px_12px_rgba(0,0,0,0.06)] dark:shadow-[0_2px_12px_rgba(0,0,0,0.15)] p-5 flex flex-col justify-between">
         <div class="absolute -top-16 -right-10 w-56 h-56 bg-[#e31837]/15 dark:bg-[#e31837]/25 rounded-full blur-3xl"></div>
@@ -193,6 +194,7 @@
 
   function slideshowMarkup() {
     const slide = SLIDES[slideIdx];
+
     return `
       <div id="tour-featured" class="col-span-12 lg:col-span-7 relative overflow-hidden rounded-2xl shadow-[0_2px_12px_rgba(0,0,0,0.10)] group cursor-pointer">
         <img src="${slide.image}" alt="${slide.title}" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-500" />
@@ -250,6 +252,7 @@
         <div class="relative flex items-center gap-2.5 px-3.5 pt-3 pb-2 flex-shrink-0">
           <i data-lucide="link" class="w-3.5 h-3.5 text-rose-500 dark:text-rose-300"></i>
           <span class="text-[10px] font-semibold uppercase tracking-widest text-rose-500 dark:text-rose-300">Quick Links</span>
+          <button type="button" class="md-tour-help" data-open-guide="quickLinks" aria-label="Quick Links guide">?</button>
           <a href="#" class="ml-auto text-[11px] font-medium text-slate-500 dark:text-white/50 hover:text-slate-900 dark:hover:text-white transition-colors inline-flex items-center gap-0.5">
             All <i data-lucide="arrow-up-right" class="w-3 h-3"></i>
           </a>
@@ -271,13 +274,14 @@
 
   function sbuBulletineCardMarkup() {
     return `
-      <div class="col-span-12 md:col-span-6 lg:col-span-4 relative rounded-2xl overflow-hidden border border-slate-200 dark:border-transparent shadow-[0_2px_12px_rgba(0,0,0,0.06)] dark:shadow-[0_2px_12px_rgba(0,0,0,0.15)] flex flex-col bg-gradient-to-br from-white via-indigo-50/40 to-white dark:from-slate-900 dark:via-slate-900 dark:to-[#1a0f2e]">
+      <div id="tour-sbu-bulletin" class="col-span-12 md:col-span-6 lg:col-span-4 relative rounded-2xl overflow-hidden border border-slate-200 dark:border-transparent shadow-[0_2px_12px_rgba(0,0,0,0.06)] dark:shadow-[0_2px_12px_rgba(0,0,0,0.15)] flex flex-col bg-gradient-to-br from-white via-indigo-50/40 to-white dark:from-slate-900 dark:via-slate-900 dark:to-[#1a0f2e]">
         <div class="absolute top-0 right-0 w-40 h-40 bg-indigo-500/10 dark:bg-indigo-500/20 rounded-full blur-3xl pointer-events-none"></div>
         <div class="absolute bottom-0 left-0 w-40 h-40 bg-[#e31837]/10 dark:bg-[#e31837]/15 rounded-full blur-3xl pointer-events-none"></div>
 
         <div class="relative flex items-center gap-2.5 px-4 pt-4 pb-3 flex-shrink-0">
           <i data-lucide="bell" class="w-3.5 h-3.5 text-rose-500 dark:text-rose-300"></i>
           <span class="text-[10px] font-semibold uppercase tracking-widest text-rose-500 dark:text-rose-300">SBU Bulletine</span>
+          <button type="button" class="md-tour-help" data-open-guide="sbu" aria-label="SBU Bulletin guide">?</button>
           <a href="#" class="ml-auto text-[11px] font-medium text-slate-500 dark:text-white/50 hover:text-slate-900 dark:hover:text-white transition-colors inline-flex items-center gap-0.5">
             All <i data-lucide="arrow-up-right" class="w-3 h-3"></i>
           </a>
@@ -301,13 +305,14 @@
 
   function recommendedCardMarkup() {
     return `
-      <div class="col-span-12 md:col-span-6 lg:col-span-4 relative bg-white dark:bg-slate-900/60 backdrop-blur-xl rounded-2xl shadow-[0_2px_16px_rgba(0,0,0,0.06)] dark:shadow-[0_2px_16px_rgba(0,0,0,0.35)] border border-slate-200 dark:border-white/10 flex flex-col overflow-hidden">
+      <div id="tour-recommended" class="col-span-12 md:col-span-6 lg:col-span-4 relative bg-white dark:bg-slate-900/60 backdrop-blur-xl rounded-2xl shadow-[0_2px_16px_rgba(0,0,0,0.06)] dark:shadow-[0_2px_16px_rgba(0,0,0,0.35)] border border-slate-200 dark:border-white/10 flex flex-col overflow-hidden">
         <div class="absolute -top-16 -right-12 w-44 h-44 bg-emerald-500/15 dark:bg-emerald-500/25 rounded-full blur-3xl pointer-events-none"></div>
         <div class="absolute -bottom-16 -left-16 w-40 h-40 bg-teal-500/10 dark:bg-teal-500/15 rounded-full blur-3xl pointer-events-none"></div>
 
         <div class="relative flex items-center gap-2.5 px-4 pt-4 pb-3 flex-shrink-0">
           <i data-lucide="book-open" class="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-300"></i>
           <span class="text-[10px] font-semibold uppercase tracking-widest text-emerald-600 dark:text-emerald-300">Recommended for You</span>
+          <button type="button" class="md-tour-help" data-open-guide="recommended" aria-label="Recommended for You guide">?</button>
           <span class="ml-auto inline-flex items-center gap-1 bg-rose-500/10 dark:bg-rose-500/15 text-rose-600 dark:text-rose-300 border border-rose-500/30 text-[9px] font-semibold tracking-wider px-2 py-0.5 rounded-full">
             <span class="w-1 h-1 rounded-full bg-rose-500 dark:bg-rose-400 animate-pulse"></span> LIVE
           </span>
@@ -330,12 +335,13 @@
 
   function eventsCardMarkup() {
     return `
-      <div class="relative bg-white dark:bg-slate-900/60 backdrop-blur-xl rounded-2xl shadow-[0_2px_16px_rgba(0,0,0,0.06)] dark:shadow-[0_2px_16px_rgba(0,0,0,0.35)] border border-slate-200 dark:border-white/10 flex flex-col overflow-hidden flex-1 min-h-0">
+      <div id="tour-upcoming" class="relative bg-white dark:bg-slate-900/60 backdrop-blur-xl rounded-2xl shadow-[0_2px_16px_rgba(0,0,0,0.06)] dark:shadow-[0_2px_16px_rgba(0,0,0,0.35)] border border-slate-200 dark:border-white/10 flex flex-col overflow-hidden flex-1 min-h-0">
         <div class="absolute -bottom-10 -left-8 w-36 h-36 bg-violet-500/15 dark:bg-violet-500/25 rounded-full blur-3xl pointer-events-none"></div>
         <div class="absolute -top-10 -right-8 w-32 h-32 bg-fuchsia-500/10 dark:bg-fuchsia-500/15 rounded-full blur-3xl pointer-events-none"></div>
         <div class="relative flex items-center gap-2.5 px-3.5 pt-3 pb-2 flex-shrink-0">
           <i data-lucide="calendar" class="w-3.5 h-3.5 text-violet-600 dark:text-violet-300"></i>
           <span class="text-[10px] font-semibold uppercase tracking-widest text-violet-600 dark:text-violet-300">Upcoming</span>
+          <button type="button" class="md-tour-help" data-open-guide="upcoming" aria-label="Upcoming guide">?</button>
           <span class="text-[11px] text-slate-400 dark:text-white/40">· ${EVENTS.length} events</span>
           <a href="#" class="ml-auto text-[11px] font-medium text-slate-500 dark:text-white/50 hover:text-slate-900 dark:hover:text-white transition-colors inline-flex items-center gap-0.5">
             All <i data-lucide="arrow-up-right" class="w-3 h-3"></i>
@@ -360,9 +366,8 @@
       </div>`;
   }
 
-  // Guided dashboard tour — lightweight, dependency-free and responsive.
-  const TOUR_KEY = "mdarpan-dashboard-tour-completed";
-  const TOUR_STEPS = [
+  // Independent guided tours.
+  const MAIN_TOUR = [
     {
       target: "#tour-welcome",
       title: "Welcome to your dashboard",
@@ -378,224 +383,377 @@
       placement: "bottom",
     },
     {
-      target: "#tour-quick-links",
-      title: "Your quick links",
+      target: "#tour-recommended",
+      title: "Recommended for You",
       description:
-        "Jump directly to frequently used resources such as surveys, feedback, holidays and recognition.",
+        "Find learning content and recommendations selected to help you build your skills.",
+      placement: "top",
+    },
+    {
+      target: "#tour-sbu-bulletin",
+      title: "SBU Bulletin",
+      description:
+        "Stay informed about important announcements, updates and business guidelines.",
+      placement: "top",
+    },
+    {
+      target: "#tour-quick-links",
+      title: "Quick Links",
+      description:
+        "Open frequently used resources such as surveys, customer feedback, holiday lists and recognition.",
       placement: "left",
     },
     {
-      target: "#tour-workspace",
-      title: "Stay informed and keep learning",
+      target: "#tour-upcoming",
+      title: "Upcoming",
       description:
-        "Find recommended learning, SBU bulletins and upcoming events together in one workspace.",
+        "Keep track of upcoming meetings, events, dates and schedules.",
       placement: "top",
     },
   ];
 
-  let tourIndex = 0;
+  const SECTION_GUIDES = {
+    recommended: {
+      target: "#tour-recommended",
+      title: "Recommended for You",
+      description:
+        "Explore suggested training, learning modules and resources curated for your development.",
+    },
+    sbu: {
+      target: "#tour-sbu-bulletin",
+      title: "SBU Bulletin",
+      description:
+        "Review the latest SBU announcements, operational updates and important notices.",
+    },
+    quickLinks: {
+      target: "#tour-quick-links",
+      title: "Quick Links",
+      description:
+        "Use these shortcuts to quickly access frequently used employee and business resources.",
+    },
+    upcoming: {
+      target: "#tour-upcoming",
+      title: "Upcoming",
+      description:
+        "See upcoming meetings, events and important dates in one place.",
+    },
+    sidebar: {
+      selectors: [
+        "#app-sidebar",
+        "#sidebar",
+        "[data-sidebar]",
+        "aside nav",
+        "aside",
+      ],
+      title: "Navigation sidebar",
+      description:
+        "Use the sidebar to move between dashboard modules. Select a menu item to open that area, and use the sidebar control to collapse or expand navigation.",
+    },
+    chatbot: {
+      selectors: [
+        "#chatbot-toggle",
+        "#chatbot-button",
+        "#chatbot-icon",
+        "[data-chatbot-toggle]",
+        ".chatbot-toggle",
+        ".chatbot-launcher",
+        "#mdarpan-chatbot button",
+      ],
+      title: "Chatbot assistant",
+      description:
+        "Open the chatbot whenever you need help or quick guidance while using the dashboard.",
+    },
+  };
+
   let tourOverlay = null;
-  let tourAutoScheduled = false;
+  let activeTourSteps = [];
+  let activeTourIndex = 0;
   let tourResizeHandler = null;
+  let autoTourStarted = false;
 
   function ensureTourStyles() {
     if (document.getElementById("mdarpan-tour-styles")) return;
+
     const style = document.createElement("style");
     style.id = "mdarpan-tour-styles";
     style.textContent = `
-      .md-tour-overlay{position:fixed;inset:0;z-index:9998;background:transparent;cursor:default}
-      .md-tour-spotlight{position:fixed;z-index:9999;border-radius:18px;pointer-events:none;box-shadow:0 0 0 9999px rgba(12,15,25,.62),0 0 0 3px rgba(255,255,255,.96),0 0 0 6px rgba(227,24,55,.82),0 12px 42px rgba(0,0,0,.28);transition:all .24s cubic-bezier(.2,.8,.2,1)}
-      .md-tour-card{position:fixed;z-index:10000;width:min(360px,calc(100vw - 28px));background:#fff;color:#111827;border:1px solid rgba(255,255,255,.75);border-radius:16px;box-shadow:0 22px 65px rgba(0,0,0,.3);overflow:hidden;animation:mdTourIn .2s ease-out}
+      .md-tour-overlay{position:fixed;inset:0;z-index:99998;background:transparent}
+      .md-tour-spotlight{position:fixed;z-index:99999;border-radius:16px;pointer-events:none;box-shadow:0 0 0 9999px rgba(12,15,25,.64),0 0 0 3px #fff,0 0 0 6px rgba(227,24,55,.9),0 12px 42px rgba(0,0,0,.28);transition:all .22s ease}
+      .md-tour-card{position:fixed;z-index:100000;width:min(360px,calc(100vw - 28px));background:#fff;color:#111827;border:1px solid rgba(255,255,255,.75);border-radius:16px;box-shadow:0 22px 65px rgba(0,0,0,.3);overflow:hidden;font-family:inherit}
       .dark .md-tour-card{background:#171323;color:#f8fafc;border-color:rgba(255,255,255,.12)}
       .md-tour-card:before{content:"";display:block;height:4px;background:linear-gradient(90deg,#e31837,#ff7b83,#f59e0b)}
-      .md-tour-top{display:flex;align-items:center;justify-content:space-between;padding:16px 18px 0}
-      .md-tour-kicker{font-size:10px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#e31837}
-      .dark .md-tour-kicker{color:#ff8a98}
-      .md-tour-close{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;color:#64748b;background:#f1f5f9;font-size:20px;line-height:1}
+      .md-tour-top{display:flex;align-items:center;justify-content:space-between;padding:15px 18px 0}
+      .md-tour-kicker{font-size:10px;font-weight:800;letter-spacing:.15em;text-transform:uppercase;color:#e31837}
+      .md-tour-close{width:30px;height:30px;border-radius:9px;background:#f1f5f9;color:#64748b;font-size:20px;line-height:1}
       .dark .md-tour-close{background:rgba(255,255,255,.08);color:#cbd5e1}
       .md-tour-body{padding:10px 18px 16px}
-      .md-tour-title{font-size:19px;font-weight:750;line-height:1.25;margin:0 0 7px}
+      .md-tour-title{font-size:18px;font-weight:750;line-height:1.25;margin:0 0 7px}
       .md-tour-desc{font-size:13px;line-height:1.55;color:#64748b;margin:0}
       .dark .md-tour-desc{color:#c4bdcf}
       .md-tour-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px;background:#f8fafc;border-top:1px solid #e5e7eb}
       .dark .md-tour-footer{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.09)}
-      .md-tour-count{font-size:12px;font-weight:800;color:#111827;white-space:nowrap}
-      .dark .md-tour-count{color:#f8fafc}
-      .md-tour-progress{display:flex;gap:4px;margin-top:7px}
-      .md-tour-progress span{width:20px;height:3px;border-radius:8px;background:#d1d5db}
+      .md-tour-count{font-size:12px;font-weight:800;white-space:nowrap}
+      .md-tour-progress{display:flex;gap:4px;margin-top:8px}
+      .md-tour-progress span{width:18px;height:3px;border-radius:8px;background:#d1d5db}
       .md-tour-progress span.active{background:#e31837}
       .md-tour-actions{display:flex;align-items:center;gap:8px}
       .md-tour-skip{font-size:12px;font-weight:650;color:#64748b;padding:8px 5px}
-      .dark .md-tour-skip{color:#c4bdcf}
-      .md-tour-next{font-size:12px;font-weight:750;color:#fff;background:#111827;border-radius:8px;padding:9px 15px;min-width:76px;transition:transform .15s,background .15s}
-      .md-tour-next:hover{background:#e31837;transform:translateY(-1px)}
-      @keyframes mdTourIn{from{opacity:0;transform:translateY(7px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+      .md-tour-next{font-size:12px;font-weight:750;color:#fff;background:#111827;border-radius:8px;padding:9px 15px;min-width:76px}
+      .md-tour-next:hover{background:#e31837}
+      .md-tour-help{display:inline-flex;align-items:center;justify-content:center;width:19px;height:19px;min-width:19px;border:1px solid currentColor;border-radius:50%;font-size:11px;font-weight:800;line-height:1;color:inherit;opacity:.85;margin-left:2px}
+      .md-tour-help:hover{background:#e31837;color:#fff;border-color:#e31837}
       @media(max-width:640px){.md-tour-card{width:calc(100vw - 24px)}.md-tour-title{font-size:17px}.md-tour-footer{padding:11px 14px}.md-tour-body{padding:9px 14px 14px}.md-tour-top{padding:14px 14px 0}}
-      @media(prefers-reduced-motion:reduce){.md-tour-spotlight,.md-tour-card{transition:none;animation:none}}
+      @media(prefers-reduced-motion:reduce){.md-tour-spotlight{transition:none}}
     `;
+
     document.head.appendChild(style);
   }
 
-  function tourElements() {
-    return {
-      overlay: tourOverlay && tourOverlay.querySelector(".md-tour-overlay"),
-      spotlight: tourOverlay && tourOverlay.querySelector(".md-tour-spotlight"),
-      card: tourOverlay && tourOverlay.querySelector(".md-tour-card"),
-    };
-  }
-
-  function closeTour(markComplete) {
+  function closeTour() {
     if (tourOverlay) tourOverlay.remove();
     tourOverlay = null;
+
     if (tourResizeHandler) {
       window.removeEventListener("resize", tourResizeHandler);
       window.removeEventListener("scroll", tourResizeHandler, true);
       tourResizeHandler = null;
     }
-    if (markComplete) window.MDarpanStorage.set(TOUR_KEY, "true");
+
     document.body.classList.remove("md-tour-active");
+  }
+
+  function findTourTarget(step) {
+    if (step.target) return document.querySelector(step.target);
+
+    for (const selector of step.selectors || []) {
+      const found = document.querySelector(selector);
+      if (found) return found;
+    }
+
+    return null;
   }
 
   function positionTour() {
     if (!tourOverlay) return;
-    const step = TOUR_STEPS[tourIndex];
-    const target = document.querySelector(step.target);
-    const { spotlight, card } = tourElements();
+
+    const step = activeTourSteps[activeTourIndex];
+    const target = findTourTarget(step);
+    const spotlight = tourOverlay.querySelector(".md-tour-spotlight");
+    const card = tourOverlay.querySelector(".md-tour-card");
+
     if (!target || !spotlight || !card) return;
+
     const rect = target.getBoundingClientRect();
     const pad = 7;
+
     spotlight.style.left = `${Math.max(6, rect.left - pad)}px`;
     spotlight.style.top = `${Math.max(6, rect.top - pad)}px`;
     spotlight.style.width = `${Math.min(window.innerWidth - 12, rect.width + pad * 2)}px`;
     spotlight.style.height = `${Math.min(window.innerHeight - 12, rect.height + pad * 2)}px`;
 
     const cardRect = card.getBoundingClientRect();
-    const gap = 16;
-    let left = Math.min(
-      window.innerWidth - cardRect.width - 12,
-      Math.max(12, rect.left),
+    const gap = 15;
+
+    let left = Math.max(
+      12,
+      Math.min(window.innerWidth - cardRect.width - 12, rect.left),
     );
-    let top;
-    const preferred = step.placement;
+    let top = rect.bottom + gap;
+
     if (
-      preferred === "top" ||
-      (preferred === "bottom" &&
-        rect.bottom + gap + cardRect.height > window.innerHeight - 12)
+      step.placement === "top" ||
+      top + cardRect.height > window.innerHeight - 12
     ) {
       top = rect.top - cardRect.height - gap;
-      if (top < 12)
-        top = Math.min(
-          window.innerHeight - cardRect.height - 12,
-          rect.bottom + gap,
-        );
-    } else if (preferred === "left" && rect.left - cardRect.width - gap >= 12) {
-      left = rect.left - cardRect.width - gap;
-      top = Math.max(
-        12,
-        Math.min(window.innerHeight - cardRect.height - 12, rect.top),
-      );
-    } else {
-      top = rect.bottom + gap;
-      if (top + cardRect.height > window.innerHeight - 12)
-        top = Math.max(12, rect.top - cardRect.height - gap);
     }
-    left = Math.max(
-      12,
-      Math.min(window.innerWidth - cardRect.width - 12, left),
-    );
+
+    if (step.placement === "left" && rect.left - cardRect.width - gap >= 12) {
+      left = rect.left - cardRect.width - gap;
+    }
+
     top = Math.max(
       12,
       Math.min(window.innerHeight - cardRect.height - 12, top),
     );
+
     card.style.left = `${left}px`;
     card.style.top = `${top}px`;
   }
 
   function renderTourStep() {
     if (!tourOverlay) return;
-    const step = TOUR_STEPS[tourIndex];
-    const target = document.querySelector(step.target);
+
+    const step = activeTourSteps[activeTourIndex];
+    const target = findTourTarget(step);
+
     if (!target) {
-      closeTour(false);
+      closeTour();
       return;
     }
+
     target.scrollIntoView({
       behavior: "smooth",
       block: "nearest",
       inline: "nearest",
     });
-    const { card } = tourElements();
+
+    const card = tourOverlay.querySelector(".md-tour-card");
+    const total = activeTourSteps.length;
+
     card.innerHTML = `
       <div class="md-tour-top">
-        <span class="md-tour-kicker">MDARPAN • QUICK TOUR</span>
-        <button type="button" class="md-tour-close" aria-label="Close tutorial">×</button>
+        <span class="md-tour-kicker">MDARPAN • GUIDED TOUR</span>
+        <button type="button" class="md-tour-close" aria-label="Close guide">×</button>
       </div>
+
       <div class="md-tour-body">
         <h3 class="md-tour-title">${step.title}</h3>
         <p class="md-tour-desc">${step.description}</p>
-        <div class="md-tour-progress">${TOUR_STEPS.map((_, i) => `<span class="${i <= tourIndex ? "active" : ""}"></span>`).join("")}</div>
+        ${
+          total > 1
+            ? `
+          <div class="md-tour-progress">
+            ${activeTourSteps
+              .map(
+                (_, i) =>
+                  `<span class="${i <= activeTourIndex ? "active" : ""}"></span>`,
+              )
+              .join("")}
+          </div>`
+            : ""
+        }
       </div>
+
       <div class="md-tour-footer">
-        <span class="md-tour-count">${tourIndex + 1} / ${TOUR_STEPS.length}</span>
+        <span class="md-tour-count">${activeTourIndex + 1} / ${total}</span>
         <div class="md-tour-actions">
-          ${tourIndex > 0 ? '<button type="button" class="md-tour-skip" data-tour-prev>Back</button>' : '<button type="button" class="md-tour-skip" data-tour-skip>Skip</button>'}
-          <button type="button" class="md-tour-next" data-tour-next>${tourIndex === TOUR_STEPS.length - 1 ? "Finish" : "Next"} <span aria-hidden="true">→</span></button>
+          ${
+            activeTourIndex > 0
+              ? '<button type="button" class="md-tour-skip" data-tour-prev>Back</button>'
+              : '<button type="button" class="md-tour-skip" data-tour-close>Close</button>'
+          }
+          <button type="button" class="md-tour-next" data-tour-next>
+            ${activeTourIndex === total - 1 ? "Finish" : "Next →"}
+          </button>
         </div>
       </div>`;
-    card
-      .querySelector(".md-tour-close")
-      .addEventListener("click", () => closeTour(true));
+
+    card.querySelector(".md-tour-close").addEventListener("click", closeTour);
+
     card.querySelector("[data-tour-next]").addEventListener("click", () => {
-      if (tourIndex === TOUR_STEPS.length - 1) closeTour(true);
-      else {
-        tourIndex += 1;
+      if (activeTourIndex >= total - 1) {
+        closeTour();
+      } else {
+        activeTourIndex += 1;
         renderTourStep();
       }
     });
-    const prev = card.querySelector("[data-tour-prev]");
-    if (prev)
-      prev.addEventListener("click", () => {
-        tourIndex = Math.max(0, tourIndex - 1);
+
+    const back = card.querySelector("[data-tour-prev]");
+    if (back) {
+      back.addEventListener("click", () => {
+        activeTourIndex = Math.max(0, activeTourIndex - 1);
         renderTourStep();
       });
-    const skip = card.querySelector("[data-tour-skip]");
-    if (skip) skip.addEventListener("click", () => closeTour(true));
+    }
+
+    const close = card.querySelector("[data-tour-close]");
+    if (close) close.addEventListener("click", closeTour);
+
     requestAnimationFrame(positionTour);
   }
 
-  function startTour() {
-    if (tourOverlay) closeTour(false);
+  function startTour(steps) {
+    const usableSteps = steps.filter((step) => findTourTarget(step));
+
+    if (!usableSteps.length) return;
+
+    closeTour();
     ensureTourStyles();
-    tourIndex = 0;
+
+    activeTourSteps = usableSteps;
+    activeTourIndex = 0;
+
     tourOverlay = document.createElement("div");
-    tourOverlay.id = "mdarpan-dashboard-tour";
+    tourOverlay.id = "mdarpan-guided-tour";
     tourOverlay.innerHTML = `
       <div class="md-tour-overlay"></div>
       <div class="md-tour-spotlight"></div>
-      <section class="md-tour-card" role="dialog" aria-modal="true" aria-live="polite" aria-label="Dashboard guided tour"></section>`;
+      <section class="md-tour-card" role="dialog" aria-modal="true"
+        aria-live="polite" aria-label="Guided tour"></section>`;
+
     document.body.appendChild(tourOverlay);
     document.body.classList.add("md-tour-active");
+
     tourOverlay
       .querySelector(".md-tour-overlay")
-      .addEventListener("click", () => closeTour(true));
+      .addEventListener("click", closeTour);
+
     tourResizeHandler = () => requestAnimationFrame(positionTour);
+
     window.addEventListener("resize", tourResizeHandler);
     window.addEventListener("scroll", tourResizeHandler, true);
+
     renderTourStep();
   }
+
+  function openSectionGuide(name) {
+    const guide = SECTION_GUIDES[name];
+    if (guide) startTour([guide]);
+  }
+
+  function bindGuideButtons() {
+    document.querySelectorAll("[data-open-guide]").forEach((button) => {
+      if (button.dataset.guideBound === "true") return;
+
+      button.dataset.guideBound = "true";
+
+      button.addEventListener("click", (event) => {
+        event.preventDefault();
+        event.stopPropagation();
+        openSectionGuide(button.getAttribute("data-open-guide"));
+      });
+    });
+  }
+
+  // Sidebar and chatbot can also open their own independent guides.
+  document.addEventListener("mdarpan:open-sidebar-tour", () => {
+    openSectionGuide("sidebar");
+  });
+
+  document.addEventListener("mdarpan:open-chatbot-tour", () => {
+    openSectionGuide("chatbot");
+  });
+
+  document.addEventListener("click", (event) => {
+    const sidebarHelp = event.target.closest("[data-open-sidebar-guide]");
+    if (sidebarHelp) {
+      event.preventDefault();
+      openSectionGuide("sidebar");
+    }
+
+    const chatbotHelp = event.target.closest("[data-open-chatbot-guide]");
+    if (chatbotHelp) {
+      event.preventDefault();
+      openSectionGuide("chatbot");
+    }
+  });
 
   function render() {
     const mount = document.getElementById("page-content");
     if (!mount) return;
+
     mount.innerHTML = `
       <div class="flex-1 flex flex-col gap-3 min-h-0">
         <section class="grid grid-cols-12 gap-3 flex-shrink-0" style="height:208px">
           ${greetingCardMarkup()}
           ${slideshowMarkup()}
         </section>
+
         <section id="tour-workspace" class="grid grid-cols-12 gap-3 flex-1 min-h-0">
           ${recommendedCardMarkup()}
           ${sbuBulletineCardMarkup()}
+
           <div class="col-span-12 lg:col-span-4 flex flex-col gap-3 min-h-0">
             ${quickLinksCardMarkup()}
             ${eventsCardMarkup()}
@@ -611,26 +769,37 @@
         render();
       });
     });
+
     const prev = document.getElementById("slide-prev");
     const next = document.getElementById("slide-next");
-    if (prev)
+
+    if (prev) {
       prev.addEventListener("click", () => {
         slideIdx = (slideIdx - 1 + SLIDES.length) % SLIDES.length;
         render();
       });
-    if (next)
+    }
+
+    if (next) {
       next.addEventListener("click", () => {
         slideIdx = (slideIdx + 1) % SLIDES.length;
         render();
       });
+    }
 
     const tourTrigger = document.getElementById("dashboard-tour-trigger");
-    if (tourTrigger) tourTrigger.addEventListener("click", startTour);
 
-    // Show the guided tour once on the first visit; users can replay it any time.
-    if (window.MDarpanStorage.get(TOUR_KEY) !== "true" && !tourAutoScheduled) {
-      tourAutoScheduled = true;
-      window.setTimeout(startTour, 650);
+    if (tourTrigger) {
+      tourTrigger.addEventListener("click", () => startTour(MAIN_TOUR));
+    }
+
+    bindGuideButtons();
+
+    // Automatically run the complete dashboard tour once per full page load.
+    // Re-rendering the dashboard for slideshow navigation will not restart it.
+    if (!autoTourStarted) {
+      autoTourStarted = true;
+      window.setTimeout(() => startTour(MAIN_TOUR), 650);
     }
   }
 
