@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>MDARPAN 6.0 — Customer Care</title>
+<script src="assets/storage.js"></script>
+<script>
+  (function () {
+    var stored = window.MDarpanStorage.get('mdarpan-theme');
+    var theme = stored === 'light' || stored === 'dark' ? stored : (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+    document.documentElement.classList.toggle('dark', theme === 'dark');
+    document.documentElement.style.colorScheme = theme;
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Georama:ital,wdth,wght@0,75..125,100..900;1,75..125,100..900&display=swap" rel="stylesheet" />
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = { darkMode: 'class', theme: { extend: { fontFamily: { sans: ['Georama', 'sans-serif'], mono: ['Georama', 'sans-serif'] } } } };
+</script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+  body { font-family: 'Georama', sans-serif; font-stretch: semi-expanded; }
+  .sidebar-scroll::-webkit-scrollbar { display: none; }
+</style>
+</head>
+<body data-active-page="Customer Care" class="min-h-screen bg-slate-50 dark:bg-[#0a0714] transition-colors duration-300">
+  <div id="sidebar-mount"></div>
+
+  <div id="app-shell" class="min-h-screen flex flex-col transition-[margin] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]">
+    <div id="topbar-mount"></div>
+
+    <main class="flex-1 px-4 lg:px-6 pb-4 pt-[76px] lg:pt-[84px] min-h-0 flex flex-col">
+      <div id="page-content">
+        <div class="w-full">
+          <div class="flex items-center gap-3 mb-6">
+            <div class="p-2 bg-gradient-to-br from-[#e31837] to-[#ff6b6b] rounded-xl shadow-lg shadow-red-500/30 ring-1 ring-white/10">
+              <i data-lucide="headphones" class="w-5 h-5 text-white"></i>
+            </div>
+            <div>
+              <div class="flex items-center gap-2 text-xs text-slate-500 dark:text-white/50 mb-0.5">
+                <span>Customer Care</span>
+              </div>
+              <h1 class="text-base font-semibold text-slate-900 dark:text-white">Customer Care</h1>
+            </div>
+          </div>
+
+          <div class="relative bg-white dark:bg-slate-900/60 backdrop-blur-xl rounded-2xl shadow-[0_2px_16px_rgba(0,0,0,0.06)] dark:shadow-[0_2px_16px_rgba(0,0,0,0.35)] border border-slate-200 dark:border-white/10 overflow-hidden">
+            <div class="absolute -top-20 -right-16 w-56 h-56 bg-[#e31837]/10 dark:bg-[#e31837]/20 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute -bottom-20 -left-16 w-56 h-56 bg-indigo-500/10 dark:bg-indigo-500/15 rounded-full blur-3xl pointer-events-none"></div>
+
+            <div class="relative px-5 py-3.5 border-b border-slate-200 dark:border-white/10 bg-gradient-to-r from-slate-50 dark:from-white/[0.03] to-transparent flex items-center gap-2.5">
+              <i data-lucide="search" class="w-3.5 h-3.5 text-rose-500 dark:text-rose-300"></i>
+              <span class="text-[11px] font-semibold uppercase tracking-widest text-rose-500 dark:text-rose-300">Search Orders</span>
+            </div>
+
+            <form id="customer-care-form" class="relative p-6">
+              <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5">
+                <div>
+                  <label class="block text-xs font-medium mb-1.5 text-slate-600 dark:text-white/70">SAP Order Number</label>
+                  <div class="relative">
+                    <i data-lucide="hash" class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 dark:text-white/40 pointer-events-none"></i>
+                    <input type="text" placeholder="Enter SAP Order Number" class="w-full pl-9 pr-3 py-2.5 text-sm bg-slate-50 dark:bg-white/[0.04] border border-slate-200 dark:border-white/10 rounded-lg text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-white/40 focus:outline-none focus:border-[#e31837] focus:bg-white dark:focus:bg-white/[0.06] focus:shadow-[0_0_0_3px_rgba(227,24,55,0.15)] transition-all" />
+                  </div>
+                </div>
+                <div>
+                  <label class="block text-xs font-medium mb-1.5 text-slate-600 dark:text-white/70">Part Number</label>
+                  <div class="relative">
+                    <i data-lucide="package" class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 dark:text-white/40 pointer-events-none"></i>
+                    <input type="text" placeholder="Enter Part Number" class="w-full pl-9 pr-3 py-2.5 text-sm bg-slate-50 dark:bg-white/[0.04] border border-slate-200 dark:border-white/10 rounded-lg text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-white/40 focus:outline-none focus:border-[#e31837] focus:bg-white dark:focus:bg-white/[0.06] focus:shadow-[0_0_0_3px_rgba(227,24,55,0.15)] transition-all" />
+                  </div>
+                </div>
+                <div>
+                  <label class="block text-xs font-medium mb-1.5 text-slate-600 dark:text-white/70">Order From Date</label>
+                  <div class="relative">
+                    <i data-lucide="calendar" class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 dark:text-white/40 pointer-events-none"></i>
+                    <input type="date" class="w-full pl-9 pr-3 py-2.5 text-sm bg-slate-50 dark:bg-white/[0.04] border border-slate-200 dark:border-white/10 rounded-lg text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-white/40 focus:outline-none focus:border-[#e31837] focus:bg-white dark:focus:bg-white/[0.06] focus:shadow-[0_0_0_3px_rgba(227,24,55,0.15)] transition-all" />
+                  </div>
+                </div>
+                <div>
+                  <label class="block text-xs font-medium mb-1.5 text-slate-600 dark:text-white/70">Order To Date</label>
+                  <div class="relative">
+                    <i data-lucide="calendar" class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 dark:text-white/40 pointer-events-none"></i>
+                    <input type="date" class="w-full pl-9 pr-3 py-2.5 text-sm bg-slate-50 dark:bg-white/[0.04] border border-slate-200 dark:border-white/10 rounded-lg text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-white/40 focus:outline-none focus:border-[#e31837] focus:bg-white dark:focus:bg-white/[0.06] focus:shadow-[0_0_0_3px_rgba(227,24,55,0.15)] transition-all" />
+                  </div>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-3 mt-6 pt-5 border-t border-slate-200 dark:border-white/10">
+                <button type="submit" class="flex items-center gap-2 px-6 py-2.5 bg-gradient-to-r from-[#e31837] to-[#ff6b6b] hover:brightness-110 text-white text-sm font-medium rounded-lg shadow-lg shadow-red-500/30 ring-1 ring-white/10 transition-all active:scale-[0.98]">
+                  <i data-lucide="search" class="w-4 h-4"></i> Submit
+                </button>
+                <button type="button" class="flex items-center gap-2 px-6 py-2.5 bg-slate-100 hover:bg-slate-200 border-slate-200 hover:border-slate-300 text-slate-700 dark:bg-white/[0.04] dark:hover:bg-white/[0.08] dark:border-white/10 dark:hover:border-white/20 dark:text-white text-sm font-medium border rounded-lg transition-all active:scale-[0.98]">
+                  <i data-lucide="download" class="w-4 h-4 text-rose-500 dark:text-rose-300"></i> Export
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <div id="footer-mount"></div>
+  </div>
+
+  <script src="assets/theme.js"></script>
+  <script src="assets/shell.js"></script>
+  <script src="assets/chatbot.js"></script>
+  <script>
+    document.getElementById('customer-care-form').addEventListener('submit', (e) => e.preventDefault());
+  </script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
