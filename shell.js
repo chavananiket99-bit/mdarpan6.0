@@ -1,32 +1,32 @@
 // Port of Sidebar.tsx + TopBar.tsx + the footer/shell markup from App.tsx
 (function () {
-  const SIDEBAR_COLLAPSED_KEY = 'mdarpan-sidebar-collapsed';
+  const SIDEBAR_COLLAPSED_KEY = "mdarpan-sidebar-collapsed";
 
   const MENU_ITEMS = [
-    { icon: 'layout-dashboard', label: 'Dashboard', href: 'dashboard.html' },
-    { icon: 'bar-chart-3', label: 'Analytics', href: 'dashboard.html' },
-    { icon: 'file-text', label: 'CRM', href: 'crm.html' },
-    { icon: 'graduation-cap', label: 'Masters', href: 'dashboard.html' },
-    { icon: 'message-square', label: 'Feedback', href: 'dashboard.html' },
-    { icon: 'headphones', label: 'Customer Care', href: 'customer-care.html' },
-    { icon: 'shield', label: 'Insurance', href: 'dashboard.html' },
-    { icon: 'truck', label: 'Logistics', href: 'dashboard.html' },
-    { icon: 'calendar', label: 'Calendar', href: 'dashboard.html' },
-    { icon: 'phone', label: 'Quick Dial', href: 'dashboard.html' },
+    { icon: "layout-dashboard", label: "Dashboard", href: "dashboard.html" },
+    { icon: "bar-chart-3", label: "Analytics", href: "dashboard.html" },
+    { icon: "file-text", label: "CRM", href: "crm.html" },
+    { icon: "graduation-cap", label: "Masters", href: "dashboard.html" },
+    { icon: "message-square", label: "Feedback", href: "dashboard.html" },
+    { icon: "headphones", label: "Customer Care", href: "customer-care.html" },
+    { icon: "shield", label: "Insurance", href: "dashboard.html" },
+    { icon: "truck", label: "Logistics", href: "dashboard.html" },
+    { icon: "calendar", label: "Calendar", href: "dashboard.html" },
+    { icon: "phone", label: "Quick Dial", href: "dashboard.html" },
   ];
 
   function getSidebarOpen() {
-    return window.MDarpanStorage.get(SIDEBAR_COLLAPSED_KEY) !== 'true';
+    return window.MDarpanStorage.get(SIDEBAR_COLLAPSED_KEY) !== "true";
   }
 
   function setSidebarOpen(open) {
-    window.MDarpanStorage.set(SIDEBAR_COLLAPSED_KEY, open ? 'false' : 'true');
+    window.MDarpanStorage.set(SIDEBAR_COLLAPSED_KEY, open ? "false" : "true");
   }
 
   function navItemMarkup(item, activePage, isOpen, index) {
     const active = activePage === item.label;
     const base =
-      'w-full flex items-center gap-2.5 px-3 py-3 rounded-xl transition-[background,color,box-shadow,transform] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] relative overflow-hidden group hover:translate-x-1.5';
+      "w-full flex items-center gap-2.5 px-3 py-3 rounded-xl transition-[background,color,box-shadow,transform] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] relative overflow-hidden group hover:translate-x-1.5";
     const cls = active
       ? `${base} bg-gradient-to-r from-[#e31837] via-[#ff4757] to-[#ff6b6b] text-white shadow-lg shadow-red-500/30`
       : `${base} text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-white/70 dark:hover:text-white dark:hover:bg-white/10`;
@@ -34,25 +34,29 @@
     return `
       <div class="sidebar-nav-item" data-index="${index}" data-label="${item.label}">
         <a href="${item.href}" class="${cls}">
-          <div class="absolute inset-0 bg-gradient-to-r from-rose-500/0 via-pink-500/0 to-red-500/0 group-hover:from-rose-500/10 group-hover:via-pink-500/10 group-hover:to-red-500/10 dark:group-hover:from-purple-500/10 dark:group-hover:via-pink-500/10 dark:group-hover:to-red-500/10 transition-opacity duration-500 ${active ? 'opacity-0' : 'opacity-100'}"></div>
-          <i data-lucide="${item.icon}" class="w-5 h-5 flex-shrink-0 relative z-10 transition-[color,transform] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-110 ${active ? 'text-white' : 'text-slate-500 dark:text-white/80'}"></i>
-          <span class="text-sm font-medium relative z-10 whitespace-nowrap transition-[opacity,transform,max-width] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] overflow-hidden ${isOpen ? 'opacity-100 translate-x-0 max-w-[160px]' : 'opacity-0 -translate-x-2 max-w-0'}">${item.label}</span>
-          <div class="absolute right-3 w-2 h-2 bg-white rounded-full shadow-lg transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${active && isOpen ? 'opacity-100 scale-100' : 'opacity-0 scale-50'}"></div>
+          <div class="absolute inset-0 bg-gradient-to-r from-rose-500/0 via-pink-500/0 to-red-500/0 group-hover:from-rose-500/10 group-hover:via-pink-500/10 group-hover:to-red-500/10 dark:group-hover:from-purple-500/10 dark:group-hover:via-pink-500/10 dark:group-hover:to-red-500/10 transition-opacity duration-500 ${active ? "opacity-0" : "opacity-100"}"></div>
+          <i data-lucide="${item.icon}" class="w-5 h-5 flex-shrink-0 relative z-10 transition-[color,transform] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-110 ${active ? "text-white" : "text-slate-500 dark:text-white/80"}"></i>
+          <span class="text-sm font-medium relative z-10 whitespace-nowrap transition-[opacity,transform,max-width] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] overflow-hidden ${isOpen ? "opacity-100 translate-x-0 max-w-[160px]" : "opacity-0 -translate-x-2 max-w-0"}">${item.label}</span>
+          <div class="absolute right-3 w-2 h-2 bg-white rounded-full shadow-lg transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${active && isOpen ? "opacity-100 scale-100" : "opacity-0 scale-50"}"></div>
         </a>
-        ${!isOpen ? `<div class="sidebar-tooltip hidden fixed left-[72px] bg-white text-slate-900 border-slate-200 dark:bg-gradient-to-br dark:from-gray-900 dark:to-gray-800 dark:text-white dark:border-white/10 px-4 py-2.5 rounded-xl shadow-2xl border text-sm font-medium whitespace-nowrap z-50" style="top:${70 + index * 44}px">
+        ${
+          !isOpen
+            ? `<div class="sidebar-tooltip hidden fixed left-[72px] bg-white text-slate-900 border-slate-200 dark:bg-gradient-to-br dark:from-gray-900 dark:to-gray-800 dark:text-white dark:border-white/10 px-4 py-2.5 rounded-xl shadow-2xl border text-sm font-medium whitespace-nowrap z-50" style="top:${70 + index * 44}px">
           ${item.label}
           <div class="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-1.5 w-3 h-3 bg-white dark:bg-gray-900 rotate-45 border-l border-b border-slate-200 dark:border-white/10"></div>
-        </div>` : ''}
+        </div>`
+            : ""
+        }
       </div>`;
   }
 
   function sidebarMarkup(activePage, isOpen) {
     return `
-      <button id="sidebar-toggle-btn" style="left:${isOpen ? '200px' : '56px'}" class="fixed top-[18px] flex items-center justify-center w-6 h-6 bg-gradient-to-br from-[#e31837] via-[#ff4757] to-[#ff6b6b] hover:from-[#c11530] hover:via-[#e31837] hover:to-[#ff4757] rounded-xl shadow-xl shadow-red-500/30 transition-[left,transform,background] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] flex-shrink-0 z-[400] hidden lg:flex hover:scale-110 active:scale-95">
-        <i data-lucide="chevron-left" class="w-3.5 h-3.5 text-white transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${isOpen ? 'rotate-0' : 'rotate-180'}"></i>
+      <button id="sidebar-toggle-btn" style="left:${isOpen ? "200px" : "56px"}" class="fixed top-[18px] flex items-center justify-center w-6 h-6 bg-gradient-to-br from-[#e31837] via-[#ff4757] to-[#ff6b6b] hover:from-[#c11530] hover:via-[#e31837] hover:to-[#ff4757] rounded-xl shadow-xl shadow-red-500/30 transition-[left,transform,background] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] flex-shrink-0 z-[400] hidden lg:flex hover:scale-110 active:scale-95">
+        <i data-lucide="chevron-left" class="w-3.5 h-3.5 text-white transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${isOpen ? "rotate-0" : "rotate-180"}"></i>
       </button>
 
-      <aside id="sidebar-aside" class="fixed left-0 top-0 bottom-0 bg-gradient-to-b from-white via-slate-50 to-white dark:from-[#0f0819] dark:via-[#0a0714] dark:to-[#0f0819] text-slate-900 dark:text-white z-[50] hidden lg:block overflow-y-auto border-r border-slate-200 dark:border-white/5 shadow-2xl sidebar-scroll transition-[width] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]" style="width:${isOpen ? '216px' : '64px'};scrollbar-width:none;-ms-overflow-style:none">
+      <aside id="sidebar-aside" class="fixed left-0 top-0 bottom-0 bg-gradient-to-b from-white via-slate-50 to-white dark:from-[#0f0819] dark:via-[#0a0714] dark:to-[#0f0819] text-slate-900 dark:text-white z-[50] hidden lg:block overflow-y-auto border-r border-slate-200 dark:border-white/5 shadow-2xl sidebar-scroll transition-[width] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]" style="width:${isOpen ? "216px" : "64px"};scrollbar-width:none;-ms-overflow-style:none">
         <div class="absolute inset-0 bg-gradient-to-br from-rose-50/60 via-transparent to-indigo-50/60 dark:from-purple-900/10 dark:to-pink-900/10 pointer-events-none"></div>
         <div class="absolute inset-0 opacity-5 pointer-events-none">
           <div class="absolute top-0 left-0 w-full h-full" style="background-image: radial-gradient(circle at 20% 50%, rgba(227, 24, 55, 0.3) 0%, transparent 50%), radial-gradient(circle at 80% 80%, rgba(168, 85, 247, 0.2) 0%, transparent 50%);"></div>
@@ -60,12 +64,12 @@
 
         <div class="flex flex-col h-full overflow-visible relative z-10">
           <div class="p-4 border-b border-slate-200 dark:border-white/10 backdrop-blur-sm relative h-[53px] flex items-center">
-            <img src="assets/branding/mahindra-logo.svg" alt="Mahindra Rise" draggable="false" class="h-5 w-auto object-contain dark:brightness-110 transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${isOpen ? 'opacity-100 scale-100' : 'opacity-0 scale-90 pointer-events-none'}" />
-            <img src="assets/branding/mahindra-m.svg" alt="Mahindra" draggable="false" class="absolute left-1/2 -translate-x-1/2 h-[19px] w-auto object-contain dark:brightness-110 transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${isOpen ? 'opacity-0 scale-75 pointer-events-none' : 'opacity-100 scale-100'}" />
+            <img src="assets/branding/mahindra-logo.svg" alt="Mahindra Rise" draggable="false" class="h-5 w-auto object-contain dark:brightness-110 transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${isOpen ? "opacity-100 scale-100" : "opacity-0 scale-90 pointer-events-none"}" />
+            <img src="assets/branding/mahindra-m.svg" alt="Mahindra" draggable="false" class="absolute left-1/2 -translate-x-1/2 h-[19px] w-auto object-contain dark:brightness-110 transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${isOpen ? "opacity-0 scale-75 pointer-events-none" : "opacity-100 scale-100"}" />
           </div>
 
           <nav class="flex-1 py-3 px-2 overflow-y-auto space-y-1 sidebar-scroll" style="scrollbar-width:none;-ms-overflow-style:none">
-            ${MENU_ITEMS.map((item, i) => navItemMarkup(item, activePage, isOpen, i)).join('')}
+            ${MENU_ITEMS.map((item, i) => navItemMarkup(item, activePage, isOpen, i)).join("")}
           </nav>
 
           <div class="h-24 bg-gradient-to-t from-[#e31837]/10 via-rose-500/5 to-transparent dark:via-purple-500/5 pointer-events-none"></div>
@@ -74,26 +78,40 @@
 
       <div class="lg:hidden fixed bottom-0 left-0 right-0 bg-gradient-to-t from-white via-white to-gray-50 dark:from-[#0a0714] dark:via-[#0f0819] dark:to-[#0a0714] border-t border-gray-200 dark:border-white/5 z-40 backdrop-blur-xl shadow-2xl">
         <div class="grid grid-cols-5 gap-1 p-3">
-          ${MENU_ITEMS.slice(0, 5).map((item) => {
-            const active = activePage === item.label;
-            return `<a href="${item.href}" class="flex flex-col items-center gap-1.5 p-2.5 rounded-xl transition-all active:scale-95 ${
-              active
-                ? 'bg-gradient-to-br from-[#e31837] to-[#ff6b6b] text-white shadow-lg shadow-red-300/50'
-                : 'text-gray-600 hover:bg-gray-100 dark:text-white/70 dark:hover:bg-white/10'
-            }">
-              <i data-lucide="${item.icon}" class="w-5 h-5 transition-transform ${active ? 'scale-110' : ''}"></i>
+          ${MENU_ITEMS.slice(0, 5)
+            .map((item) => {
+              const active = activePage === item.label;
+              return `<a href="${item.href}" class="flex flex-col items-center gap-1.5 p-2.5 rounded-xl transition-all active:scale-95 ${
+                active
+                  ? "bg-gradient-to-br from-[#e31837] to-[#ff6b6b] text-white shadow-lg shadow-red-300/50"
+                  : "text-gray-600 hover:bg-gray-100 dark:text-white/70 dark:hover:bg-white/10"
+              }">
+              <i data-lucide="${item.icon}" class="w-5 h-5 transition-transform ${active ? "scale-110" : ""}"></i>
               <span class="text-[10px] font-medium">${item.label}</span>
             </a>`;
-          }).join('')}
+            })
+            .join("")}
         </div>
       </div>`;
   }
 
   function notificationsMarkup() {
     const items = [
-      { title: 'New SBU Bulletin Posted', desc: 'Escalation Matrix - Logistics has been updated', time: '10 minutes ago' },
-      { title: 'Task Reminder', desc: 'Complete Q1 Performance Review by tomorrow', time: '2 hours ago' },
-      { title: 'System Update', desc: 'MDARPAN 6.0 will undergo maintenance tonight at 11 PM', time: '5 hours ago' },
+      {
+        title: "New SBU Bulletin Posted",
+        desc: "Escalation Matrix - Logistics has been updated",
+        time: "10 minutes ago",
+      },
+      {
+        title: "Task Reminder",
+        desc: "Complete Q1 Performance Review by tomorrow",
+        time: "2 hours ago",
+      },
+      {
+        title: "System Update",
+        desc: "MDARPAN 6.0 will undergo maintenance tonight at 11 PM",
+        time: "5 hours ago",
+      },
     ];
     return `
       <div id="notifications-panel" class="hidden absolute right-0 top-full mt-3 w-96 bg-white/95 dark:bg-slate-900/95 backdrop-blur-2xl border border-slate-200 dark:border-white/10 shadow-[0_20px_60px_rgba(0,0,0,0.15)] dark:shadow-[0_20px_60px_rgba(0,0,0,0.6)] rounded-3xl overflow-hidden z-50">
@@ -117,7 +135,9 @@
         </div>
 
         <div class="relative max-h-96 overflow-y-auto">
-          ${items.map((n) => `
+          ${items
+            .map(
+              (n) => `
             <button class="notif-item w-full text-left px-5 py-4 hover:bg-slate-50 dark:hover:bg-white/[0.04] transition-all border-b border-slate-100 dark:border-white/5 last:border-b-0 group">
               <div class="flex gap-3 items-start">
                 <div class="w-2 h-2 bg-gradient-to-br from-[#e31837] to-[#ff6b6b] rounded-full mt-2 flex-shrink-0 group-hover:scale-125 transition-transform shadow-lg shadow-red-500/50"></div>
@@ -127,7 +147,9 @@
                   <p class="text-[11px] text-slate-400 dark:text-white/40 mt-1.5 font-mono">${n.time}</p>
                 </div>
               </div>
-            </button>`).join('')}
+            </button>`,
+            )
+            .join("")}
         </div>
 
         <div class="relative p-4 border-t border-slate-200 dark:border-white/10 bg-gradient-to-r from-slate-50 dark:from-white/[0.03] to-transparent">
@@ -189,7 +211,7 @@
   function topbarMarkup(isOpen) {
     const theme = window.MDarpanTheme.getTheme();
     return `
-      <header id="topbar-header" class="bg-white/95 border-slate-200 dark:bg-[#0f0819]/95 dark:border-white/5 backdrop-blur-xl border-b fixed top-0 right-0 z-[300] px-6 lg:px-8 py-3 transition-[left] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] hidden lg:block shadow-sm dark:shadow-lg" style="left:${isOpen ? '216px' : '64px'}">
+      <header id="topbar-header" class="bg-white/95 border-slate-200 dark:bg-[#0f0819]/95 dark:border-white/5 backdrop-blur-xl border-b fixed top-0 right-0 z-[300] px-6 lg:px-8 py-3 transition-[left] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] hidden lg:block shadow-sm dark:shadow-lg" style="left:${isOpen ? "216px" : "64px"}">
         <div class="flex items-center justify-between gap-6">
           <div class="flex-1">
             <h2 class="text-base font-bold bg-gradient-to-r from-[#e31837] via-[#ff4757] to-[#ff6b6b] bg-clip-text text-transparent">MDARPAN 6.0</h2>
@@ -206,8 +228,8 @@
             </div>
 
             <button id="topbar-theme-toggle" aria-label="Switch theme" class="relative w-11 h-6 rounded-full bg-slate-200 dark:bg-white/10 border border-slate-300 dark:border-white/10 transition-colors hover:bg-slate-300 dark:hover:bg-white/15">
-              <span id="topbar-theme-knob" class="absolute top-0.5 flex items-center justify-center w-5 h-5 rounded-full shadow-md transition-transform duration-300 ${theme === 'dark' ? 'translate-x-5 bg-gradient-to-br from-[#e31837] to-[#ff6b6b]' : 'translate-x-0.5 bg-gradient-to-br from-amber-300 to-orange-400'}">
-                <i data-lucide="${theme === 'dark' ? 'moon' : 'sun'}" class="w-3 h-3 text-white"></i>
+              <span id="topbar-theme-knob" class="absolute top-0.5 flex items-center justify-center w-5 h-5 rounded-full shadow-md transition-transform duration-300 ${theme === "dark" ? "translate-x-5 bg-gradient-to-br from-[#e31837] to-[#ff6b6b]" : "translate-x-0.5 bg-gradient-to-br from-amber-300 to-orange-400"}">
+                <i data-lucide="${theme === "dark" ? "moon" : "sun"}" class="w-3 h-3 text-white"></i>
               </span>
             </button>
 
@@ -252,78 +274,96 @@
   }
 
   function closeAllDropdowns() {
-    const n = document.getElementById('notifications-panel');
-    const u = document.getElementById('user-menu-panel');
-    if (n) n.classList.add('hidden');
-    if (u) u.classList.add('hidden');
+    const n = document.getElementById("notifications-panel");
+    const u = document.getElementById("user-menu-panel");
+    if (n) n.classList.add("hidden");
+    if (u) u.classList.add("hidden");
   }
 
   function wireTooltips() {
-    document.querySelectorAll('.sidebar-nav-item').forEach((item) => {
-      const tooltip = item.querySelector('.sidebar-tooltip');
+    document.querySelectorAll(".sidebar-nav-item").forEach((item) => {
+      const tooltip = item.querySelector(".sidebar-tooltip");
       if (!tooltip) return;
-      item.addEventListener('mouseenter', () => tooltip.classList.remove('hidden'));
-      item.addEventListener('mouseleave', () => tooltip.classList.add('hidden'));
+      item.addEventListener("mouseenter", () =>
+        tooltip.classList.remove("hidden"),
+      );
+      item.addEventListener("mouseleave", () =>
+        tooltip.classList.add("hidden"),
+      );
     });
   }
 
   function render(activePage) {
     const isOpen = getSidebarOpen();
 
-    document.getElementById('sidebar-mount').innerHTML = sidebarMarkup(activePage, isOpen);
-    document.getElementById('topbar-mount').innerHTML = topbarMarkup(isOpen);
-    const footerMount = document.getElementById('footer-mount');
+    document.getElementById("sidebar-mount").innerHTML = sidebarMarkup(
+      activePage,
+      isOpen,
+    );
+    document.getElementById("topbar-mount").innerHTML = topbarMarkup(isOpen);
+    const footerMount = document.getElementById("footer-mount");
     if (footerMount) footerMount.innerHTML = footerMarkup();
 
-    const appShell = document.getElementById('app-shell');
+    const appShell = document.getElementById("app-shell");
     if (appShell) {
-      appShell.className = `min-h-screen flex flex-col transition-[margin] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${isOpen ? 'lg:ml-[216px]' : 'lg:ml-16'}`;
+      appShell.className = `min-h-screen flex flex-col transition-[margin] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${isOpen ? "lg:ml-[216px]" : "lg:ml-16"}`;
     }
 
-    const dateEl = document.getElementById('topbar-date');
+    const dateEl = document.getElementById("topbar-date");
     if (dateEl) {
-      dateEl.textContent = new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
+      dateEl.textContent = new Date().toLocaleDateString("en-US", {
+        weekday: "long",
+        month: "long",
+        day: "numeric",
+        year: "numeric",
+      });
     }
 
     if (window.lucide) window.lucide.createIcons();
     wireTooltips();
 
-    document.getElementById('sidebar-toggle-btn').addEventListener('click', () => {
-      setSidebarOpen(!isOpen);
-      render(activePage);
-    });
+    document
+      .getElementById("sidebar-toggle-btn")
+      .addEventListener("click", () => {
+        setSidebarOpen(!isOpen);
+        render(activePage);
+      });
 
-    document.getElementById('topbar-theme-toggle').addEventListener('click', () => {
-      window.MDarpanTheme.toggleTheme();
-      render(activePage);
-    });
+    document
+      .getElementById("topbar-theme-toggle")
+      .addEventListener("click", () => {
+        window.MDarpanTheme.toggleTheme();
+        render(activePage);
+      });
 
-    document.getElementById('notif-bell-btn').addEventListener('click', (e) => {
+    document.getElementById("notif-bell-btn").addEventListener("click", (e) => {
       e.stopPropagation();
-      const panel = document.getElementById('notifications-panel');
-      const userPanel = document.getElementById('user-menu-panel');
-      const willOpen = panel.classList.contains('hidden');
+      const panel = document.getElementById("notifications-panel");
+      const userPanel = document.getElementById("user-menu-panel");
+      const willOpen = panel.classList.contains("hidden");
       closeAllDropdowns();
-      if (willOpen) panel.classList.remove('hidden');
+      if (willOpen) panel.classList.remove("hidden");
     });
-    document.getElementById('user-menu-btn').addEventListener('click', (e) => {
+    document.getElementById("user-menu-btn").addEventListener("click", (e) => {
       e.stopPropagation();
-      const panel = document.getElementById('user-menu-panel');
-      const willOpen = panel.classList.contains('hidden');
+      const panel = document.getElementById("user-menu-panel");
+      const willOpen = panel.classList.contains("hidden");
       closeAllDropdowns();
-      if (willOpen) panel.classList.remove('hidden');
+      if (willOpen) panel.classList.remove("hidden");
     });
-    document.addEventListener('click', closeAllDropdowns);
+    document.addEventListener("click", closeAllDropdowns);
 
-    document.querySelectorAll('.notif-item, #notif-view-all-btn, .user-menu-item').forEach((el) => {
-      el.addEventListener('click', closeAllDropdowns);
-    });
+    document
+      .querySelectorAll(".notif-item, #notif-view-all-btn, .user-menu-item")
+      .forEach((el) => {
+        el.addEventListener("click", closeAllDropdowns);
+      });
 
-    const logoutBtn = document.getElementById('logout-btn');
+    const logoutBtn = document.getElementById("logout-btn");
     if (logoutBtn) {
-      logoutBtn.addEventListener('click', () => {
-        window.MDarpanStorage.remove('mdarpan-logged-in');
-        window.location.href = 'login.html';
+      logoutBtn.addEventListener("click", () => {
+        window.MDarpanStorage.remove("mdarpan-logged-in");
+        window.location.href = "login.html";
       });
     }
   }
