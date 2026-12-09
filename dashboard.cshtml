@@ -1,0 +1,1375 @@
+@model  IEnumerable<Mdarpan.Models.BAL.MenuList>
+@{
+	Layout = null;
+	var roleID = Session["RoleID"];
+	var DealerCode = Session["SBMDealerCode"] != null ? Session["SBMDealerCode"] : @Session["DealerName"];
+}
+
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard - MDarpan 6.0</title>
+
+    <link rel="icon" type="image/png" href="~/img/Favicon_New.png" />
+
+    <script src="~/assets/js/theme6.0.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>tailwind.config = { darkMode: 'class' };</script>
+
+    <link href="~/css/styles6.0.css" rel="stylesheet" />
+
+    <script src="~/assets/js/jquery-3.7.1.min.js"></script>
+    <link rel="stylesheet" href="https://fontsstorage.blob.core.windows.net/html/css/georama.css" />
+    @*<link rel="stylesheet" href="https://fontsstorage.blob.core.windows.net/html/css/poppins.css">*@
+	@*<link rel="stylesheet" type="text/css" href="~/css/freaking-custom.css">
+    <link rel="stylesheet" type="text/css" href="~/css/bootstrap.min.css">
+    <link rel="stylesheet" type="text/css" href="~/css/animate.css">
+    <link rel="stylesheet" type="text/css" href="~/css/font-awesome.min.css">
+    <link rel="stylesheet" type="text/css" href="~/css/owl.theme.default.min.css">
+    <link rel="stylesheet" type="text/css" href="~/css/owl.carousel.min.css">
+    <link href="~/css/jquery.dataTables_New.min.css" rel="stylesheet" />
+    <link rel="stylesheet" type="text/css" href="~/css/style.css">
+    <link rel="stylesheet" type="text/css" href="~/css/responsive.css">*@
+    @*<link href="~/AIChatBot/styles/AIChatBot.css" rel="stylesheet" />*@
+    <link href="~/mdarpan_bot/AIChatBotCSS.css" rel="stylesheet" />
+    @*<script src="~/js/jquery.fireworks.js"></script>
+    <link href="~/css/sweet-alert.css" rel="stylesheet" />
+    <script src="~/js/sweet-alert.min.js"></script>*@
+
+    @*<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" />*@
+    
+    <script type="text/javascript">
+		var ChatBotURL = '@Url.Action("AIChatBot", "Dashboard", new {Area = ""})';
+		var AjaxSlotBooking = '@Url.Action("SlotBooking", "Dashboard", new {Area = ""})';
+    </script>
+
+    <script>
+		function VORBoxColorUpdate(span,VOR) {
+			debugger;
+			switch (true) {
+				case VOR <= 10:
+					debugger;
+					span.style.cssText = "background-color:green";
+					break;
+				case VOR > 10 && VOR <= 15:
+					debugger;
+					span.style.cssText = "background-color:#dfdf2f";
+					break;
+				case VOR > 15:
+					debugger;
+					span.style.cssText = "background-color:red";
+					break;
+			}
+		}
+		$(document).ready(function () {
+			debugger;
+			@*let dayVOR = 0; let MonthVOR = 0;let LRVOR = 0;
+			dayVOR = '@Model.ToList()[0].objVORMonitor.DayVOR'??0;
+			MonthVOR = '@Model.ToList()[0].objVORMonitor.MonthVOR' ??0;
+			LRVOR = '@Model.ToList()[0].objVORMonitor.LastMonthVOR'??0;
+			document.querySelectorAll(".monitor-row .main-span").forEach((span) => {
+				debugger;
+				if (span.dataset.vor == 1) {
+					VORBoxColorUpdate(span, parseInt(dayVOR));
+				}
+				else if (span.dataset.vor == 2) {
+					VORBoxColorUpdate(span, parseInt(MonthVOR));
+				}
+				else if (span.dataset.vor == 3) {
+					VORBoxColorUpdate(span, parseInt(LRVOR));
+				}
+
+			});*@
+			debugger;
+			var AzureAuthError = '@TempData["AzureAuthError"]';
+			if (AzureAuthError != "") {
+				swal(AzureAuthError);
+			}
+			    $("#PopupClose").click(function () {
+				    location.href = "/CustomerRegMaster/Index";
+                });
+                window.setTimeout(function () {
+				    $(".alert").fadeTo(500, 0).slideUp(500, function () {
+					    $(this).remove();
+				    });
+                }, 10000);
+                var CompanyID = '@Session["CompanyID"]';
+                if (CompanyID == 1) {
+				    $('body').addClass('wooden_bg');
+                }
+                else {
+				    $('body').toggleClass('wooden_bg');
+                }
+            });
+    </script>
+
+</head>
+
+<body data-nav-from-query="true" class="min-h-screen bg-slate-50 dark:bg-[#0a0714] transition-colors duration-300">
+    <!-- Sidebar toggle button -->
+    <button id="sidebar-toggle-btn" class="fixed top-[18px] flex items-center justify-center w-6 h-6 bg-gradient-to-br from-[#e31837] via-[#ff4757] to-[#ff6b6b] hover:from-[#c11530] hover:via-[#e31837] hover:to-[#ff4757] rounded-xl shadow-xl shadow-red-500/30 flex-shrink-0 z-[400] hidden lg:flex hover:scale-110 active:scale-95">
+        <i data-lucide="chevron-left" class="w-3.5 h-3.5 text-white"></i>
+    </button>
+
+    <!-- Sidebar -->
+    <aside id="sidebar" class="fixed left-0 top-0 bottom-0 bg-gradient-to-b from-white via-slate-50 to-white dark:from-[#0f0819] dark:via-[#0a0714] dark:to-[#0f0819] text-slate-900 dark:text-white z-[50] hidden lg:block overflow-y-auto border-r border-slate-200 dark:border-white/5 shadow-2xl sidebar-scroll">
+        <div class="absolute inset-0 bg-gradient-to-br from-rose-50/60 via-transparent to-indigo-50/60 dark:from-purple-900/10 dark:to-pink-900/10 pointer-events-none"></div>
+        <div class="absolute inset-0 opacity-5 pointer-events-none" style="background-image: radial-gradient(circle at 20% 50%, rgba(227,24,55,0.3) 0%, transparent 50%), radial-gradient(circle at 80% 80%, rgba(168,85,247,0.2) 0%, transparent 50%);"></div>
+
+        <div class="flex flex-col h-full overflow-visible relative z-10">
+            <div class="p-4 border-b border-slate-200 dark:border-white/10 backdrop-blur-sm relative h-[53px] flex items-center">
+                <img id="sidebar-logo-full" src="~/assets/img/mahindra-logo.svg" alt="Mahindra Rise" class="h-5 w-auto object-contain dark:brightness-110" draggable="false" />
+                <img id="sidebar-logo-m" src="~/assets/img/mahindra-m.svg" alt="Mahindra" draggable="false" class="absolute left-1/2 -translate-x-1/2 h-[19px] w-auto object-contain dark:brightness-110" />
+            </div>
+
+			<nav class="flex-1 py-3 px-2 overflow-y-auto space-y-1 sidebar-scroll">
+				@if (Model != null)
+				{
+					if (Model.Count() > 0)
+					{
+						<div class="nav-item-wrap relative">
+							<a href="@Url.Action("Dashboard","Dashboard",new { Area=""})" data-nav-label="Dashboard" class="nav-link nav-active w-full flex items-center gap-2.5 px-3 py-3 rounded-xl relative overflow-hidden group hover:translate-x-1.5 transition-transform duration-500">
+								<i data-lucide="layout-dashboard" class="w-5 h-5 flex-shrink-0 relative z-10 group-hover:scale-110 transition-transform"></i>
+								<span class="sidebar-label text-sm font-medium relative z-10 whitespace-nowrap overflow-hidden">Dashboard</span>
+								<span class="sidebar-active-dot absolute right-3 w-2 h-2 bg-white rounded-full shadow-lg opacity-0 scale-50"></span>
+							</a>
+							<div class="sidebar-tooltip fixed left-[72px] bg-white text-slate-900 border-slate-200 dark:bg-gradient-to-br dark:from-gray-900 dark:to-gray-800 dark:text-white dark:border-white/10 px-4 py-2.5 rounded-xl shadow-2xl border text-sm font-medium whitespace-nowrap z-50" style="top:70px">
+								Dashboard
+								<div class="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-1.5 w-3 h-3 bg-white dark:bg-gray-900 rotate-45 border-l border-b border-slate-200 dark:border-white/10"></div>
+							</div>
+						</div>
+
+						foreach (var obj in Model.Where(a => a.ParentID == 0))
+						{
+							if (Convert.ToString(Session["OperationType"]) == "I")
+							{
+								if (!string.IsNullOrEmpty(Convert.ToString(Session["CheckMaster"])))
+								{
+									if (obj.MenuID == 8)//customer care
+									{
+										if (Convert.ToString(Session["OperationType"]) == "D")
+										{
+											<div class="nav-item-wrap relative">
+												<a href="@Url.Action("BindSubMenu", "Dashboard", new { Area = "", MenuID = @obj.MenuID })" data-nav-label="@obj.Menu" class="nav-link nav-active w-full flex items-center gap-2.5 px-3 py-3 rounded-xl relative overflow-hidden group hover:translate-x-1.5 transition-transform duration-500">
+													<i data-lucide="layout-dashboard" class="w-5 h-5 flex-shrink-0 relative z-10 group-hover:scale-110 transition-transform"></i>
+													<span class="sidebar-label text-sm font-medium relative z-10 whitespace-nowrap overflow-hidden">@obj.Menu</span>
+													<span class="sidebar-active-dot absolute right-3 w-2 h-2 bg-white rounded-full shadow-lg opacity-0 scale-50"></span>
+												</a>
+												<div class="sidebar-tooltip fixed left-[72px] bg-white text-slate-900 border-slate-200 dark:bg-gradient-to-br dark:from-gray-900 dark:to-gray-800 dark:text-white dark:border-white/10 px-4 py-2.5 rounded-xl shadow-2xl border text-sm font-medium whitespace-nowrap z-50" style="top:70px">
+													@obj.Menu
+													<div class="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-1.5 w-3 h-3 bg-white dark:bg-gray-900 rotate-45 border-l border-b border-slate-200 dark:border-white/10"></div>
+												</div>
+											</div>
+
+										}
+										else
+										{
+											<div class="nav-item-wrap relative">
+												<a href="@Url.Action("BindSubMenu", "Dashboard", new { Area = "", MenuID = @obj.MenuID })" data-nav-label="Parts Operations" class="nav-link nav-active w-full flex items-center gap-2.5 px-3 py-3 rounded-xl relative overflow-hidden group hover:translate-x-1.5 transition-transform duration-500">
+													<i data-lucide="headphones" class="w-5 h-5 flex-shrink-0 relative z-10 group-hover:scale-110 transition-transform"></i>
+													<span class="sidebar-label text-sm font-medium relative z-10 whitespace-nowrap overflow-hidden">Parts Operations</span>
+													<span class="sidebar-active-dot absolute right-3 w-2 h-2 bg-white rounded-full shadow-lg opacity-0 scale-50"></span>
+												</a>
+												<div class="sidebar-tooltip fixed left-[72px] bg-white text-slate-900 border-slate-200 dark:bg-gradient-to-br dark:from-gray-900 dark:to-gray-800 dark:text-white dark:border-white/10 px-4 py-2.5 rounded-xl shadow-2xl border text-sm font-medium whitespace-nowrap z-50" style="top:70px">
+													Parts Operations
+													<div class="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-1.5 w-3 h-3 bg-white dark:bg-gray-900 rotate-45 border-l border-b border-slate-200 dark:border-white/10"></div>
+												</div>
+											</div>
+
+										}
+
+									}
+									else if (obj.MenuID == 6)//Insurance Claim
+									{
+										<div class="nav-item-wrap relative">
+											<a href="@Url.Action("BindSubMenu", "Dashboard", new { Area = "", MenuID = @obj.MenuID })" data-nav-label="@obj.Menu" class="nav-link nav-active w-full flex items-center gap-2.5 px-3 py-3 rounded-xl relative overflow-hidden group hover:translate-x-1.5 transition-transform duration-500">
+												<i data-lucide="shield" class="w-5 h-5 flex-shrink-0 relative z-10 group-hover:scale-110 transition-transform"></i>
+												<span class="sidebar-label text-sm font-medium relative z-10 whitespace-nowrap overflow-hidden">@obj.Menu</span>
+												<span class="sidebar-active-dot absolute right-3 w-2 h-2 bg-white rounded-full shadow-lg opacity-0 scale-50"></span>
+											</a>
+											<div class="sidebar-tooltip fixed left-[72px] bg-white text-slate-900 border-slate-200 dark:bg-gradient-to-br dark:from-gray-900 dark:to-gray-800 dark:text-white dark:border-white/10 px-4 py-2.5 rounded-xl shadow-2xl border text-sm font-medium whitespace-nowrap z-50" style="top:70px">
+												@obj.Menu
+												<div class="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-1.5 w-3 h-3 bg-white dark:bg-gray-900 rotate-45 border-l border-b border-slate-200 dark:border-white/10"></div>
+											</div>
+										</div>
+									}
+									else if (obj.MenuID == 75)//Quality PPM
+									{
+										<div class="nav-item-wrap relative">
+											<a href="@Url.Action("BindSubMenu", "Dashboard", new { Area = "", MenuID = @obj.MenuID })" data-nav-label="@obj.Menu" class="nav-link nav-active w-full flex items-center gap-2.5 px-3 py-3 rounded-xl relative overflow-hidden group hover:translate-x-1.5 transition-transform duration-500">
+												<i data-lucide="shield" class="w-5 h-5 flex-shrink-0 relative z-10 group-hover:scale-110 transition-transform"></i>
+												<span class="sidebar-label text-sm font-medium relative z-10 whitespace-nowrap overflow-hidden">@obj.Menu</span>
+												<span class="sidebar-active-dot absolute right-3 w-2 h-2 bg-white rounded-full shadow-lg opacity-0 scale-50"></span>
+											</a>
+											<div class="sidebar-tooltip fixed left-[72px] bg-white text-slate-900 border-slate-200 dark:bg-gradient-to-br dark:from-gray-900 dark:to-gray-800 dark:text-white dark:border-white/10 px-4 py-2.5 rounded-xl shadow-2xl border text-sm font-medium whitespace-nowrap z-50" style="top:70px">
+												@obj.Menu
+												<div class="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-1.5 w-3 h-3 bg-white dark:bg-gray-900 rotate-45 border-l border-b border-slate-200 dark:border-white/10"></div>
+											</div>
+										</div>
+									}
+									else if (obj.MenuID == 13)//logistics
+									{
+										<div class="nav-item-wrap relative">
+											<a href="@Url.Action("BindSubMenu", "Dashboard", new { Area = "", MenuID = @obj.MenuID })" data-nav-label="@obj.Menu" class="nav-link nav-active w-full flex items-center gap-2.5 px-3 py-3 rounded-xl relative overflow-hidden group hover:translate-x-1.5 transition-transform duration-500">
+												<i data-lucide="truck" class="w-5 h-5 flex-shrink-0 relative z-10 group-hover:scale-110 transition-transform"></i>
+												<span class="sidebar-label text-sm font-medium relative z-10 whitespace-nowrap overflow-hidden">@obj.Menu</span>
+												<span class="sidebar-active-dot absolute right-3 w-2 h-2 bg-white rounded-full shadow-lg opacity-0 scale-50"></span>
+											</a>
+											<div class="sidebar-tooltip fixed left-[72px] bg-white text-slate-900 border-slate-200 dark:bg-gradient-to-br dark:from-gray-900 dark:to-gray-800 dark:text-white dark:border-white/10 px-4 py-2.5 rounded-xl shadow-2xl border text-sm font-medium whitespace-nowrap z-50" style="top:70px">
+												@obj.Menu
+												<div class="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-1.5 w-3 h-3 bg-white dark:bg-gray-900 rotate-45 border-l border-b border-slate-200 dark:border-white/10"></div>
+											</div>
+										</div>
+									}
+									else if (obj.MenuID == 10)//Reports
+									{
+										<div class="nav-item-wrap relative">
+											<a href="@Url.Action("BindSubMenu", "Dashboard", new { Area = "", MenuID = @obj.MenuID })" data-nav-label="@obj.Menu" class="nav-link nav-active w-full flex items-center gap-2.5 px-3 py-3 rounded-xl relative overflow-hidden group hover:translate-x-1.5 transition-transform duration-500">
+												<i data-lucide="bar-chart-3" class="w-5 h-5 flex-shrink-0 relative z-10 group-hover:scale-110 transition-transform"></i>
+												<span class="sidebar-label text-sm font-medium relative z-10 whitespace-nowrap overflow-hidden">@obj.Menu</span>
+												<span class="sidebar-active-dot absolute right-3 w-2 h-2 bg-white rounded-full shadow-lg opacity-0 scale-50"></span>
+											</a>
+											<div class="sidebar-tooltip fixed left-[72px] bg-white text-slate-900 border-slate-200 dark:bg-gradient-to-br dark:from-gray-900 dark:to-gray-800 dark:text-white dark:border-white/10 px-4 py-2.5 rounded-xl shadow-2xl border text-sm font-medium whitespace-nowrap z-50" style="top:70px">
+												@obj.Menu
+												<div class="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-1.5 w-3 h-3 bg-white dark:bg-gray-900 rotate-45 border-l border-b border-slate-200 dark:border-white/10"></div>
+											</div>
+										</div>
+									}
+									else if (obj.MenuID == 15)//E-Parts Catelogue
+									{
+										if (Convert.ToString(Session["OperationType"]) == "D")
+										{
+											<div class="nav-item-wrap relative">
+												<a href="@Url.Action("BindSubMenu", "Dashboard", new { Area = "", MenuID = @obj.MenuID })" data-nav-label="@obj.Menu" class="nav-link nav-active w-full flex items-center gap-2.5 px-3 py-3 rounded-xl relative overflow-hidden group hover:translate-x-1.5 transition-transform duration-500">
+													<i data-lucide="truck" class="w-5 h-5 flex-shrink-0 relative z-10 group-hover:scale-110 transition-transform"></i>
+													<span class="sidebar-label text-sm font-medium relative z-10 whitespace-nowrap overflow-hidden">@obj.Menu</span>
+													<span class="sidebar-active-dot absolute right-3 w-2 h-2 bg-white rounded-full shadow-lg opacity-0 scale-50"></span>
+												</a>
+												<div class="sidebar-tooltip fixed left-[72px] bg-white text-slate-900 border-slate-200 dark:bg-gradient-to-br dark:from-gray-900 dark:to-gray-800 dark:text-white dark:border-white/10 px-4 py-2.5 rounded-xl shadow-2xl border text-sm font-medium whitespace-nowrap z-50" style="top:70px">
+													@obj.Menu
+													<div class="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-1.5 w-3 h-3 bg-white dark:bg-gray-900 rotate-45 border-l border-b border-slate-200 dark:border-white/10"></div>
+												</div>
+											</div>
+										}
+										else
+										{
+											<div class="nav-item-wrap relative">
+												<a href="@Url.Action("BindSubMenu", "Dashboard", new { Area = "", MenuID = @obj.MenuID })" data-nav-label="Parts Catalogue" class="nav-link nav-active w-full flex items-center gap-2.5 px-3 py-3 rounded-xl relative overflow-hidden group hover:translate-x-1.5 transition-transform duration-500">
+													<i data-lucide="headphones" class="w-5 h-5 flex-shrink-0 relative z-10 group-hover:scale-110 transition-transform"></i>
+													<span class="sidebar-label text-sm font-medium relative z-10 whitespace-nowrap overflow-hidden">Parts Catalogue</span>
+													<span class="sidebar-active-dot absolute right-3 w-2 h-2 bg-white rounded-full shadow-lg opacity-0 scale-50"></span>
+												</a>
+												<div class="sidebar-tooltip fixed left-[72px] bg-white text-slate-900 border-slate-200 dark:bg-gradient-to-br dark:from-gray-900 dark:to-gray-800 dark:text-white dark:border-white/10 px-4 py-2.5 rounded-xl shadow-2xl border text-sm font-medium whitespace-nowrap z-50" style="top:70px">
+													Parts Catalogue
+													<div class="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-1.5 w-3 h-3 bg-white dark:bg-gray-900 rotate-45 border-l border-b border-slate-200 dark:border-white/10"></div>
+												</div>
+											</div>
+
+										}
+									}
+									else if (obj.MenuID == 122)//CRM
+									{
+										if (Convert.ToInt32(Session["RoleID"]) == 100 || Convert.ToInt32(Session["RoleID"]) == 20)
+										{
+											<div class="nav-item-wrap relative">
+												<a href="@Url.Action("BindSubMenu", "Dashboard", new { Area = "", MenuID = @obj.MenuID })" data-nav-label="@obj.Menu" class="nav-link nav-active w-full flex items-center gap-2.5 px-3 py-3 rounded-xl relative overflow-hidden group hover:translate-x-1.5 transition-transform duration-500">
+													<i data-lucide="file-text" class="w-5 h-5 flex-shrink-0 relative z-10 group-hover:scale-110 transition-transform"></i>
+													<span class="sidebar-label text-sm font-medium relative z-10 whitespace-nowrap overflow-hidden">@obj.Menu</span>
+													<span class="sidebar-active-dot absolute right-3 w-2 h-2 bg-white rounded-full shadow-lg opacity-0 scale-50"></span>
+												</a>
+												<div class="sidebar-tooltip fixed left-[72px] bg-white text-slate-900 border-slate-200 dark:bg-gradient-to-br dark:from-gray-900 dark:to-gray-800 dark:text-white dark:border-white/10 px-4 py-2.5 rounded-xl shadow-2xl border text-sm font-medium whitespace-nowrap z-50" style="top:70px">
+													@obj.Menu
+													<div class="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-1.5 w-3 h-3 bg-white dark:bg-gray-900 rotate-45 border-l border-b border-slate-200 dark:border-white/10"></div>
+												</div>
+											</div>
+										}
+										else if (Session["AssignedUserLevelID"] != null)
+										{
+											if (Convert.ToString(Session["AssignedUserLevelID"]).Split(',').Length > 0)
+											{
+												<div class="nav-item-wrap relative">
+													<a href="@Url.Action("BindSubMenu", "Dashboard", new { Area = "", MenuID = @obj.MenuID })" data-nav-label="@obj.Menu" class="nav-link nav-active w-full flex items-center gap-2.5 px-3 py-3 rounded-xl relative overflow-hidden group hover:translate-x-1.5 transition-transform duration-500">
+														<i data-lucide="file-text" class="w-5 h-5 flex-shrink-0 relative z-10 group-hover:scale-110 transition-transform"></i>
+														<span class="sidebar-label text-sm font-medium relative z-10 whitespace-nowrap overflow-hidden">@obj.Menu</span>
+														<span class="sidebar-active-dot absolute right-3 w-2 h-2 bg-white rounded-full shadow-lg opacity-0 scale-50"></span>
+													</a>
+													<div class="sidebar-tooltip fixed left-[72px] bg-white text-slate-900 border-slate-200 dark:bg-gradient-to-br dark:from-gray-900 dark:to-gray-800 dark:text-white dark:border-white/10 px-4 py-2.5 rounded-xl shadow-2xl border text-sm font-medium whitespace-nowrap z-50" style="top:70px">
+														@obj.Menu
+														<div class="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-1.5 w-3 h-3 bg-white dark:bg-gray-900 rotate-45 border-l border-b border-slate-200 dark:border-white/10"></div>
+													</div>
+												</div>
+											}
+										}
+									}
+									else
+									{
+										<div class="nav-item-wrap relative">
+											<a href="@Url.Action("BindSubMenu", "Dashboard", new { Area = "", MenuID = @obj.MenuID })" data-nav-label="@obj.Menu" class="nav-link nav-active w-full flex items-center gap-2.5 px-3 py-3 rounded-xl relative overflow-hidden group hover:translate-x-1.5 transition-transform duration-500">
+												<i data-lucide="headphones" class="w-5 h-5 flex-shrink-0 relative z-10 group-hover:scale-110 transition-transform"></i>
+												<span class="sidebar-label text-sm font-medium relative z-10 whitespace-nowrap overflow-hidden">@obj.Menu</span>
+												<span class="sidebar-active-dot absolute right-3 w-2 h-2 bg-white rounded-full shadow-lg opacity-0 scale-50"></span>
+											</a>
+											<div class="sidebar-tooltip fixed left-[72px] bg-white text-slate-900 border-slate-200 dark:bg-gradient-to-br dark:from-gray-900 dark:to-gray-800 dark:text-white dark:border-white/10 px-4 py-2.5 rounded-xl shadow-2xl border text-sm font-medium whitespace-nowrap z-50" style="top:70px">
+												@obj.Menu
+												<div class="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-1.5 w-3 h-3 bg-white dark:bg-gray-900 rotate-45 border-l border-b border-slate-200 dark:border-white/10"></div>
+											</div>
+										</div>
+									}
+								}
+								else
+								{
+									if (obj.MenuID != 1)
+									{
+										if (obj.MenuID == 8)//customer care
+										{
+											if (Convert.ToString(Session["OperationType"]) == "D")
+											{
+												<div class="nav-item-wrap relative">
+													<a href="@Url.Action("BindSubMenu", "Dashboard", new { Area = "", MenuID = @obj.MenuID })" data-nav-label="@obj.Menu" class="nav-link nav-active w-full flex items-center gap-2.5 px-3 py-3 rounded-xl relative overflow-hidden group hover:translate-x-1.5 transition-transform duration-500">
+														<i data-lucide="headphones" class="w-5 h-5 flex-shrink-0 relative z-10 group-hover:scale-110 transition-transform"></i>
+														<span class="sidebar-label text-sm font-medium relative z-10 whitespace-nowrap overflow-hidden">@obj.Menu</span>
+														<span class="sidebar-active-dot absolute right-3 w-2 h-2 bg-white rounded-full shadow-lg opacity-0 scale-50"></span>
+													</a>
+													<div class="sidebar-tooltip fixed left-[72px] bg-white text-slate-900 border-slate-200 dark:bg-gradient-to-br dark:from-gray-900 dark:to-gray-800 dark:text-white dark:border-white/10 px-4 py-2.5 rounded-xl shadow-2xl border text-sm font-medium whitespace-nowrap z-50" style="top:70px">
+														@obj.Menu
+														<div class="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-1.5 w-3 h-3 bg-white dark:bg-gray-900 rotate-45 border-l border-b border-slate-200 dark:border-white/10"></div>
+													</div>
+												</div>
+											}
+											else
+											{
+												<div class="nav-item-wrap relative">
+													<a href="@Url.Action("BindSubMenu", "Dashboard", new { Area = "", MenuID = @obj.MenuID })" data-nav-label="Parts Operations" class="nav-link nav-active w-full flex items-center gap-2.5 px-3 py-3 rounded-xl relative overflow-hidden group hover:translate-x-1.5 transition-transform duration-500">
+														<i data-lucide="headphones" class="w-5 h-5 flex-shrink-0 relative z-10 group-hover:scale-110 transition-transform"></i>
+														<span class="sidebar-label text-sm font-medium relative z-10 whitespace-nowrap overflow-hidden">Parts Operations</span>
+														<span class="sidebar-active-dot absolute right-3 w-2 h-2 bg-white rounded-full shadow-lg opacity-0 scale-50"></span>
+													</a>
+													<div class="sidebar-tooltip fixed left-[72px] bg-white text-slate-900 border-slate-200 dark:bg-gradient-to-br dark:from-gray-900 dark:to-gray-800 dark:text-white dark:border-white/10 px-4 py-2.5 rounded-xl shadow-2xl border text-sm font-medium whitespace-nowrap z-50" style="top:70px">
+														Parts Operations
+														<div class="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-1.5 w-3 h-3 bg-white dark:bg-gray-900 rotate-45 border-l border-b border-slate-200 dark:border-white/10"></div>
+													</div>
+												</div>
+
+
+											}
+										}
+										else if (obj.MenuID == 13)//logistics
+										{
+											<div class="nav-item-wrap relative">
+												<a href="@Url.Action("BindSubMenu", "Dashboard", new { Area = "", MenuID = @obj.MenuID })" data-nav-label="@obj.Menu" class="nav-link nav-active w-full flex items-center gap-2.5 px-3 py-3 rounded-xl relative overflow-hidden group hover:translate-x-1.5 transition-transform duration-500">
+													<i data-lucide="truck" class="w-5 h-5 flex-shrink-0 relative z-10 group-hover:scale-110 transition-transform"></i>
+													<span class="sidebar-label text-sm font-medium relative z-10 whitespace-nowrap overflow-hidden">@obj.Menu</span>
+													<span class="sidebar-active-dot absolute right-3 w-2 h-2 bg-white rounded-full shadow-lg opacity-0 scale-50"></span>
+												</a>
+												<div class="sidebar-tooltip fixed left-[72px] bg-white text-slate-900 border-slate-200 dark:bg-gradient-to-br dark:from-gray-900 dark:to-gray-800 dark:text-white dark:border-white/10 px-4 py-2.5 rounded-xl shadow-2xl border text-sm font-medium whitespace-nowrap z-50" style="top:70px">
+													@obj.Menu
+													<div class="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-1.5 w-3 h-3 bg-white dark:bg-gray-900 rotate-45 border-l border-b border-slate-200 dark:border-white/10"></div>
+												</div>
+											</div>
+										}
+										else if (obj.MenuID == 10)//Reports
+										{
+											<div class="nav-item-wrap relative">
+												<a href="@Url.Action("BindSubMenu", "Dashboard", new { Area = "", MenuID = @obj.MenuID })" data-nav-label="@obj.Menu" class="nav-link nav-active w-full flex items-center gap-2.5 px-3 py-3 rounded-xl relative overflow-hidden group hover:translate-x-1.5 transition-transform duration-500">
+													<i data-lucide="bar-chart-3" class="w-5 h-5 flex-shrink-0 relative z-10 group-hover:scale-110 transition-transform"></i>
+													<span class="sidebar-label text-sm font-medium relative z-10 whitespace-nowrap overflow-hidden">@obj.Menu</span>
+													<span class="sidebar-active-dot absolute right-3 w-2 h-2 bg-white rounded-full shadow-lg opacity-0 scale-50"></span>
+												</a>
+												<div class="sidebar-tooltip fixed left-[72px] bg-white text-slate-900 border-slate-200 dark:bg-gradient-to-br dark:from-gray-900 dark:to-gray-800 dark:text-white dark:border-white/10 px-4 py-2.5 rounded-xl shadow-2xl border text-sm font-medium whitespace-nowrap z-50" style="top:70px">
+													@obj.Menu
+													<div class="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-1.5 w-3 h-3 bg-white dark:bg-gray-900 rotate-45 border-l border-b border-slate-200 dark:border-white/10"></div>
+												</div>
+											</div>
+										}
+										else if (obj.MenuID == 15)//E-Parts Catelogue
+										{
+											if (Convert.ToString(Session["OperationType"]) == "D")
+											{
+												<div class="nav-item-wrap relative">
+													<a href="@Url.Action("BindSubMenu", "Dashboard", new { Area = "", MenuID = @obj.MenuID })" data-nav-label="@obj.Menu" class="nav-link nav-active w-full flex items-center gap-2.5 px-3 py-3 rounded-xl relative overflow-hidden group hover:translate-x-1.5 transition-transform duration-500">
+														<i data-lucide="truck" class="w-5 h-5 flex-shrink-0 relative z-10 group-hover:scale-110 transition-transform"></i>
+														<span class="sidebar-label text-sm font-medium relative z-10 whitespace-nowrap overflow-hidden">@obj.Menu</span>
+														<span class="sidebar-active-dot absolute right-3 w-2 h-2 bg-white rounded-full shadow-lg opacity-0 scale-50"></span>
+													</a>
+													<div class="sidebar-tooltip fixed left-[72px] bg-white text-slate-900 border-slate-200 dark:bg-gradient-to-br dark:from-gray-900 dark:to-gray-800 dark:text-white dark:border-white/10 px-4 py-2.5 rounded-xl shadow-2xl border text-sm font-medium whitespace-nowrap z-50" style="top:70px">
+														@obj.Menu
+														<div class="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-1.5 w-3 h-3 bg-white dark:bg-gray-900 rotate-45 border-l border-b border-slate-200 dark:border-white/10"></div>
+													</div>
+												</div>
+											}
+											else
+											{
+												<div class="nav-item-wrap relative">
+													<a href="@Url.Action("BindSubMenu", "Dashboard", new { Area = "", MenuID = @obj.MenuID })" data-nav-label="Parts Catalogue" class="nav-link nav-active w-full flex items-center gap-2.5 px-3 py-3 rounded-xl relative overflow-hidden group hover:translate-x-1.5 transition-transform duration-500">
+														<i data-lucide="headphones" class="w-5 h-5 flex-shrink-0 relative z-10 group-hover:scale-110 transition-transform"></i>
+														<span class="sidebar-label text-sm font-medium relative z-10 whitespace-nowrap overflow-hidden">Parts Catalogue</span>
+														<span class="sidebar-active-dot absolute right-3 w-2 h-2 bg-white rounded-full shadow-lg opacity-0 scale-50"></span>
+													</a>
+													<div class="sidebar-tooltip fixed left-[72px] bg-white text-slate-900 border-slate-200 dark:bg-gradient-to-br dark:from-gray-900 dark:to-gray-800 dark:text-white dark:border-white/10 px-4 py-2.5 rounded-xl shadow-2xl border text-sm font-medium whitespace-nowrap z-50" style="top:70px">
+														Parts Catalogue
+														<div class="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-1.5 w-3 h-3 bg-white dark:bg-gray-900 rotate-45 border-l border-b border-slate-200 dark:border-white/10"></div>
+													</div>
+												</div>
+
+
+											}
+										}
+										else if (obj.MenuID == 122)//CRM
+										{
+											if (Convert.ToInt32(Session["RoleID"]) == 100 || Convert.ToInt32(Session["RoleID"]) == 20)
+											{
+												<div class="nav-item-wrap relative">
+													<a href="@Url.Action("BindSubMenu", "Dashboard", new { Area = "", MenuID = @obj.MenuID })" data-nav-label="@obj.Menu" class="nav-link nav-active w-full flex items-center gap-2.5 px-3 py-3 rounded-xl relative overflow-hidden group hover:translate-x-1.5 transition-transform duration-500">
+														<i data-lucide="file-text" class="w-5 h-5 flex-shrink-0 relative z-10 group-hover:scale-110 transition-transform"></i>
+														<span class="sidebar-label text-sm font-medium relative z-10 whitespace-nowrap overflow-hidden">@obj.Menu</span>
+														<span class="sidebar-active-dot absolute right-3 w-2 h-2 bg-white rounded-full shadow-lg opacity-0 scale-50"></span>
+													</a>
+													<div class="sidebar-tooltip fixed left-[72px] bg-white text-slate-900 border-slate-200 dark:bg-gradient-to-br dark:from-gray-900 dark:to-gray-800 dark:text-white dark:border-white/10 px-4 py-2.5 rounded-xl shadow-2xl border text-sm font-medium whitespace-nowrap z-50" style="top:70px">
+														@obj.Menu
+														<div class="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-1.5 w-3 h-3 bg-white dark:bg-gray-900 rotate-45 border-l border-b border-slate-200 dark:border-white/10"></div>
+													</div>
+												</div>
+											}
+											else if (Session["AssignedUserLevelID"] != null)
+											{
+												if (Convert.ToString(Session["AssignedUserLevelID"]).Split(',').Length > 0)
+												{
+													<div class="nav-item-wrap relative">
+														<a href="@Url.Action("BindSubMenu", "Dashboard", new { Area = "", MenuID = @obj.MenuID })" data-nav-label="@obj.Menu" class="nav-link nav-active w-full flex items-center gap-2.5 px-3 py-3 rounded-xl relative overflow-hidden group hover:translate-x-1.5 transition-transform duration-500">
+															<i data-lucide="file-text" class="w-5 h-5 flex-shrink-0 relative z-10 group-hover:scale-110 transition-transform"></i>
+															<span class="sidebar-label text-sm font-medium relative z-10 whitespace-nowrap overflow-hidden">@obj.Menu</span>
+															<span class="sidebar-active-dot absolute right-3 w-2 h-2 bg-white rounded-full shadow-lg opacity-0 scale-50"></span>
+														</a>
+														<div class="sidebar-tooltip fixed left-[72px] bg-white text-slate-900 border-slate-200 dark:bg-gradient-to-br dark:from-gray-900 dark:to-gray-800 dark:text-white dark:border-white/10 px-4 py-2.5 rounded-xl shadow-2xl border text-sm font-medium whitespace-nowrap z-50" style="top:70px">
+															@obj.Menu
+															<div class="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-1.5 w-3 h-3 bg-white dark:bg-gray-900 rotate-45 border-l border-b border-slate-200 dark:border-white/10"></div>
+														</div>
+													</div>
+												}
+											}
+										}
+									}
+								}
+							}
+							else
+							{
+								if (obj.MenuID == 8)//customer care
+								{
+									<div class="nav-item-wrap relative">
+										<a href="@Url.Action("BindSubMenu", "Dashboard", new { Area = "", MenuID = @obj.MenuID })" data-nav-label="@obj.Menu" class="nav-link nav-active w-full flex items-center gap-2.5 px-3 py-3 rounded-xl relative overflow-hidden group hover:translate-x-1.5 transition-transform duration-500">
+											<i data-lucide="headphones" class="w-5 h-5 flex-shrink-0 relative z-10 group-hover:scale-110 transition-transform"></i>
+											<span class="sidebar-label text-sm font-medium relative z-10 whitespace-nowrap overflow-hidden">@obj.Menu</span>
+											<span class="sidebar-active-dot absolute right-3 w-2 h-2 bg-white rounded-full shadow-lg opacity-0 scale-50"></span>
+										</a>
+										<div class="sidebar-tooltip fixed left-[72px] bg-white text-slate-900 border-slate-200 dark:bg-gradient-to-br dark:from-gray-900 dark:to-gray-800 dark:text-white dark:border-white/10 px-4 py-2.5 rounded-xl shadow-2xl border text-sm font-medium whitespace-nowrap z-50" style="top:70px">
+											@obj.Menu
+											<div class="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-1.5 w-3 h-3 bg-white dark:bg-gray-900 rotate-45 border-l border-b border-slate-200 dark:border-white/10"></div>
+										</div>
+									</div>
+								}
+								else if (obj.MenuID == 6)//Insurance Claim
+								{
+									<div class="nav-item-wrap relative">
+										<a href="@Url.Action("BindSubMenu", "Dashboard", new { Area = "", MenuID = @obj.MenuID })" data-nav-label="@obj.Menu" class="nav-link nav-active w-full flex items-center gap-2.5 px-3 py-3 rounded-xl relative overflow-hidden group hover:translate-x-1.5 transition-transform duration-500">
+											<i data-lucide="shield" class="w-5 h-5 flex-shrink-0 relative z-10 group-hover:scale-110 transition-transform"></i>
+											<span class="sidebar-label text-sm font-medium relative z-10 whitespace-nowrap overflow-hidden">@obj.Menu</span>
+											<span class="sidebar-active-dot absolute right-3 w-2 h-2 bg-white rounded-full shadow-lg opacity-0 scale-50"></span>
+										</a>
+										<div class="sidebar-tooltip fixed left-[72px] bg-white text-slate-900 border-slate-200 dark:bg-gradient-to-br dark:from-gray-900 dark:to-gray-800 dark:text-white dark:border-white/10 px-4 py-2.5 rounded-xl shadow-2xl border text-sm font-medium whitespace-nowrap z-50" style="top:70px">
+											@obj.Menu
+											<div class="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-1.5 w-3 h-3 bg-white dark:bg-gray-900 rotate-45 border-l border-b border-slate-200 dark:border-white/10"></div>
+										</div>
+									</div>
+								}
+								else if (obj.MenuID == 92)//Reports
+								{
+
+									<div class="nav-item-wrap relative">
+										<a href="@Url.Action("BindSubMenu", "Dashboard", new { Area = "", MenuID = @obj.MenuID })" data-nav-label="@obj.Menu" class="nav-link nav-active w-full flex items-center gap-2.5 px-3 py-3 rounded-xl relative overflow-hidden group hover:translate-x-1.5 transition-transform duration-500">
+											<i data-lucide="bar-chart-3" class="w-5 h-5 flex-shrink-0 relative z-10 group-hover:scale-110 transition-transform"></i>
+											<span class="sidebar-label text-sm font-medium relative z-10 whitespace-nowrap overflow-hidden">@obj.Menu</span>
+											<span class="sidebar-active-dot absolute right-3 w-2 h-2 bg-white rounded-full shadow-lg opacity-0 scale-50"></span>
+										</a>
+										<div class="sidebar-tooltip fixed left-[72px] bg-white text-slate-900 border-slate-200 dark:bg-gradient-to-br dark:from-gray-900 dark:to-gray-800 dark:text-white dark:border-white/10 px-4 py-2.5 rounded-xl shadow-2xl border text-sm font-medium whitespace-nowrap z-50" style="top:70px">
+											@obj.Menu
+											<div class="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-1.5 w-3 h-3 bg-white dark:bg-gray-900 rotate-45 border-l border-b border-slate-200 dark:border-white/10"></div>
+										</div>
+									</div>
+								}
+								else if (obj.MenuID == 75)//Quality PPM
+								{
+									<div class="nav-item-wrap relative">
+										<a href="@Url.Action("BindSubMenu", "Dashboard", new { Area = "", MenuID = @obj.MenuID })" data-nav-label="@obj.Menu" class="nav-link nav-active w-full flex items-center gap-2.5 px-3 py-3 rounded-xl relative overflow-hidden group hover:translate-x-1.5 transition-transform duration-500">
+											<i data-lucide="shield" class="w-5 h-5 flex-shrink-0 relative z-10 group-hover:scale-110 transition-transform"></i>
+											<span class="sidebar-label text-sm font-medium relative z-10 whitespace-nowrap overflow-hidden">@obj.Menu</span>
+											<span class="sidebar-active-dot absolute right-3 w-2 h-2 bg-white rounded-full shadow-lg opacity-0 scale-50"></span>
+										</a>
+										<div class="sidebar-tooltip fixed left-[72px] bg-white text-slate-900 border-slate-200 dark:bg-gradient-to-br dark:from-gray-900 dark:to-gray-800 dark:text-white dark:border-white/10 px-4 py-2.5 rounded-xl shadow-2xl border text-sm font-medium whitespace-nowrap z-50" style="top:70px">
+											@obj.Menu
+											<div class="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-1.5 w-3 h-3 bg-white dark:bg-gray-900 rotate-45 border-l border-b border-slate-200 dark:border-white/10"></div>
+										</div>
+									</div>
+								}
+								else if (obj.MenuID == 13)//logistics
+								{
+									<div class="nav-item-wrap relative">
+										<a href="@Url.Action("BindSubMenu", "Dashboard", new { Area = "", MenuID = @obj.MenuID })" data-nav-label="@obj.Menu" class="nav-link nav-active w-full flex items-center gap-2.5 px-3 py-3 rounded-xl relative overflow-hidden group hover:translate-x-1.5 transition-transform duration-500">
+											<i data-lucide="truck" class="w-5 h-5 flex-shrink-0 relative z-10 group-hover:scale-110 transition-transform"></i>
+											<span class="sidebar-label text-sm font-medium relative z-10 whitespace-nowrap overflow-hidden">@obj.Menu</span>
+											<span class="sidebar-active-dot absolute right-3 w-2 h-2 bg-white rounded-full shadow-lg opacity-0 scale-50"></span>
+										</a>
+										<div class="sidebar-tooltip fixed left-[72px] bg-white text-slate-900 border-slate-200 dark:bg-gradient-to-br dark:from-gray-900 dark:to-gray-800 dark:text-white dark:border-white/10 px-4 py-2.5 rounded-xl shadow-2xl border text-sm font-medium whitespace-nowrap z-50" style="top:70px">
+											@obj.Menu
+											<div class="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-1.5 w-3 h-3 bg-white dark:bg-gray-900 rotate-45 border-l border-b border-slate-200 dark:border-white/10"></div>
+										</div>
+									</div>
+								}
+								else if (obj.MenuID == 10)//Reports
+								{
+									<div class="nav-item-wrap relative">
+										<a href="@Url.Action("BindSubMenu", "Dashboard", new { Area = "", MenuID = @obj.MenuID })" data-nav-label="@obj.Menu" class="nav-link nav-active w-full flex items-center gap-2.5 px-3 py-3 rounded-xl relative overflow-hidden group hover:translate-x-1.5 transition-transform duration-500">
+											<i data-lucide="bar-chart-3" class="w-5 h-5 flex-shrink-0 relative z-10 group-hover:scale-110 transition-transform"></i>
+											<span class="sidebar-label text-sm font-medium relative z-10 whitespace-nowrap overflow-hidden">@obj.Menu</span>
+											<span class="sidebar-active-dot absolute right-3 w-2 h-2 bg-white rounded-full shadow-lg opacity-0 scale-50"></span>
+										</a>
+										<div class="sidebar-tooltip fixed left-[72px] bg-white text-slate-900 border-slate-200 dark:bg-gradient-to-br dark:from-gray-900 dark:to-gray-800 dark:text-white dark:border-white/10 px-4 py-2.5 rounded-xl shadow-2xl border text-sm font-medium whitespace-nowrap z-50" style="top:70px">
+											@obj.Menu
+											<div class="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-1.5 w-3 h-3 bg-white dark:bg-gray-900 rotate-45 border-l border-b border-slate-200 dark:border-white/10"></div>
+										</div>
+									</div>
+								}
+								else if (obj.MenuID == 15)//E-Parts Catelogue
+								{
+									<div class="nav-item-wrap relative">
+										<a href="@Url.Action("BindSubMenu", "Dashboard", new { Area = "", MenuID = @obj.MenuID })" data-nav-label="@obj.Menu" class="nav-link nav-active w-full flex items-center gap-2.5 px-3 py-3 rounded-xl relative overflow-hidden group hover:translate-x-1.5 transition-transform duration-500">
+											<i data-lucide="truck" class="w-5 h-5 flex-shrink-0 relative z-10 group-hover:scale-110 transition-transform"></i>
+											<span class="sidebar-label text-sm font-medium relative z-10 whitespace-nowrap overflow-hidden">@obj.Menu</span>
+											<span class="sidebar-active-dot absolute right-3 w-2 h-2 bg-white rounded-full shadow-lg opacity-0 scale-50"></span>
+										</a>
+										<div class="sidebar-tooltip fixed left-[72px] bg-white text-slate-900 border-slate-200 dark:bg-gradient-to-br dark:from-gray-900 dark:to-gray-800 dark:text-white dark:border-white/10 px-4 py-2.5 rounded-xl shadow-2xl border text-sm font-medium whitespace-nowrap z-50" style="top:70px">
+											@obj.Menu
+											<div class="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-1.5 w-3 h-3 bg-white dark:bg-gray-900 rotate-45 border-l border-b border-slate-200 dark:border-white/10"></div>
+										</div>
+									</div>
+								}
+								else if (obj.MenuID == 122)//CRM
+								{
+									if (Convert.ToInt32(Session["RoleID"]) == 100)
+									{
+										<div class="nav-item-wrap relative">
+											<a href="@Url.Action("BindSubMenu", "Dashboard", new { Area = "", MenuID = @obj.MenuID })" data-nav-label="@obj.Menu" class="nav-link nav-active w-full flex items-center gap-2.5 px-3 py-3 rounded-xl relative overflow-hidden group hover:translate-x-1.5 transition-transform duration-500">
+												<i data-lucide="file-text" class="w-5 h-5 flex-shrink-0 relative z-10 group-hover:scale-110 transition-transform"></i>
+												<span class="sidebar-label text-sm font-medium relative z-10 whitespace-nowrap overflow-hidden">@obj.Menu</span>
+												<span class="sidebar-active-dot absolute right-3 w-2 h-2 bg-white rounded-full shadow-lg opacity-0 scale-50"></span>
+											</a>
+											<div class="sidebar-tooltip fixed left-[72px] bg-white text-slate-900 border-slate-200 dark:bg-gradient-to-br dark:from-gray-900 dark:to-gray-800 dark:text-white dark:border-white/10 px-4 py-2.5 rounded-xl shadow-2xl border text-sm font-medium whitespace-nowrap z-50" style="top:70px">
+												@obj.Menu
+												<div class="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-1.5 w-3 h-3 bg-white dark:bg-gray-900 rotate-45 border-l border-b border-slate-200 dark:border-white/10"></div>
+											</div>
+										</div>
+									}
+									else if (Session["AssignedUserLevelID"] != null)
+									{
+										if (Convert.ToString(Session["AssignedUserLevelID"]).Split(',').Length > 0)
+										{
+											<div class="nav-item-wrap relative">
+												<a href="@Url.Action("BindSubMenu", "Dashboard", new { Area = "", MenuID = @obj.MenuID })" data-nav-label="@obj.Menu" class="nav-link nav-active w-full flex items-center gap-2.5 px-3 py-3 rounded-xl relative overflow-hidden group hover:translate-x-1.5 transition-transform duration-500">
+													<i data-lucide="file-text" class="w-5 h-5 flex-shrink-0 relative z-10 group-hover:scale-110 transition-transform"></i>
+													<span class="sidebar-label text-sm font-medium relative z-10 whitespace-nowrap overflow-hidden">@obj.Menu</span>
+													<span class="sidebar-active-dot absolute right-3 w-2 h-2 bg-white rounded-full shadow-lg opacity-0 scale-50"></span>
+												</a>
+												<div class="sidebar-tooltip fixed left-[72px] bg-white text-slate-900 border-slate-200 dark:bg-gradient-to-br dark:from-gray-900 dark:to-gray-800 dark:text-white dark:border-white/10 px-4 py-2.5 rounded-xl shadow-2xl border text-sm font-medium whitespace-nowrap z-50" style="top:70px">
+													@obj.Menu
+													<div class="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-1.5 w-3 h-3 bg-white dark:bg-gray-900 rotate-45 border-l border-b border-slate-200 dark:border-white/10"></div>
+												</div>
+											</div>
+										}
+									}
+								}
+								else
+								{
+									<div class="nav-item-wrap relative">
+										<a href="@Url.Action("BindSubMenu", "Dashboard", new { Area = "", MenuID = @obj.MenuID })" data-nav-label="@obj.Menu" class="nav-link nav-active w-full flex items-center gap-2.5 px-3 py-3 rounded-xl relative overflow-hidden group hover:translate-x-1.5 transition-transform duration-500">
+											<i data-lucide="file-text" class="w-5 h-5 flex-shrink-0 relative z-10 group-hover:scale-110 transition-transform"></i>
+											<span class="sidebar-label text-sm font-medium relative z-10 whitespace-nowrap overflow-hidden">@obj.Menu</span>
+											<span class="sidebar-active-dot absolute right-3 w-2 h-2 bg-white rounded-full shadow-lg opacity-0 scale-50"></span>
+										</a>
+										<div class="sidebar-tooltip fixed left-[72px] bg-white text-slate-900 border-slate-200 dark:bg-gradient-to-br dark:from-gray-900 dark:to-gray-800 dark:text-white dark:border-white/10 px-4 py-2.5 rounded-xl shadow-2xl border text-sm font-medium whitespace-nowrap z-50" style="top:70px">
+											@obj.Menu
+											<div class="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-1.5 w-3 h-3 bg-white dark:bg-gray-900 rotate-45 border-l border-b border-slate-200 dark:border-white/10"></div>
+										</div>
+									</div>
+								}
+							}
+						}
+					}
+				}
+			</nav>
+            <div class="h-24 bg-gradient-to-t from-[#e31837]/10 via-rose-500/5 to-transparent dark:via-purple-500/5 pointer-events-none"></div>
+        </div>
+    </aside>
+
+    <!-- Mobile bottom nav -->
+    <div class="lg:hidden fixed bottom-0 left-0 right-0 bg-gradient-to-t from-white via-white to-gray-50 dark:from-[#0a0714] dark:via-[#0f0819] dark:to-[#0a0714] border-t border-gray-200 dark:border-white/5 z-40 backdrop-blur-xl shadow-2xl">
+		<div class="grid grid-cols-5 gap-1 p-3">
+
+			@if (Model != null)
+			{
+				if (Model.Count() > 0)
+				{
+					<a href="@Url.Action("Dashboard","Dashboard",new { Area=""})" data-nav-label="Dashboard" class="mobile-nav-link nav-active flex flex-col items-center gap-1.5 p-2.5 rounded-xl transition-all active:scale-95">
+						<i data-lucide="layout-dashboard" class="w-5 h-5"></i>
+						<span class="text-[10px] font-medium">Dashboard</span>
+					</a>
+
+					foreach (var obj in Model.Where(a => a.ParentID == 0))
+					{
+						if (Convert.ToString(Session["OperationType"]) == "I")
+						{
+							if (!string.IsNullOrEmpty(Convert.ToString(Session["CheckMaster"])))
+							{
+								if (obj.MenuID == 8)//customer care
+								{
+									if (Convert.ToString(Session["OperationType"]) == "D")
+									{
+										<a href="@Url.Action("Dashboard","Dashboard",new { Area=""})" data-nav-label="@obj.Menu" class="mobile-nav-link nav-active flex flex-col items-center gap-1.5 p-2.5 rounded-xl transition-all active:scale-95">
+											<i data-lucide="headphones" class="w-5 h-5"></i>
+											<span class="text-[10px] font-medium">@obj.Menu</span>
+										</a>
+
+									}
+									else
+									{
+										<a href="@Url.Action("Dashboard","Dashboard",new { Area=""})" data-nav-label="Parts Operations" class="mobile-nav-link nav-active flex flex-col items-center gap-1.5 p-2.5 rounded-xl transition-all active:scale-95">
+											<i data-lucide="headphones" class="w-5 h-5"></i>
+											<span class="text-[10px] font-medium">Parts Operations</span>
+										</a>
+									}
+
+								}
+								else if (obj.MenuID == 6)//Insurance Claim
+								{
+									<a href="@Url.Action("Dashboard","Dashboard",new { Area=""})" data-nav-label="@obj.Menu" class="mobile-nav-link nav-active flex flex-col items-center gap-1.5 p-2.5 rounded-xl transition-all active:scale-95">
+										<i data-lucide="shield" class="w-5 h-5"></i>
+										<span class="text-[10px] font-medium">@obj.Menu</span>
+									</a>
+								}
+								else if (obj.MenuID == 75)//Quality PPM
+								{
+									<a href="@Url.Action("Dashboard","Dashboard",new { Area=""})" data-nav-label="@obj.Menu" class="mobile-nav-link nav-active flex flex-col items-center gap-1.5 p-2.5 rounded-xl transition-all active:scale-95">
+										<i data-lucide="shield" class="w-5 h-5"></i>
+										<span class="text-[10px] font-medium">@obj.Menu</span>
+									</a>
+								}
+								else if (obj.MenuID == 13)//logistics
+								{
+									<a href="@Url.Action("Dashboard","Dashboard",new { Area=""})" data-nav-label="@obj.Menu" class="mobile-nav-link nav-active flex flex-col items-center gap-1.5 p-2.5 rounded-xl transition-all active:scale-95">
+										<i data-lucide="truck" class="w-5 h-5"></i>
+										<span class="text-[10px] font-medium">@obj.Menu</span>
+									</a>
+								}
+								else if (obj.MenuID == 10)//Reports
+								{
+									<a href="@Url.Action("Dashboard","Dashboard",new { Area=""})" data-nav-label="@obj.Menu" class="mobile-nav-link nav-active flex flex-col items-center gap-1.5 p-2.5 rounded-xl transition-all active:scale-95">
+										<i data-lucide="bar-chart-3" class="w-5 h-5"></i>
+										<span class="text-[10px] font-medium">@obj.Menu</span>
+									</a>
+								}
+								else if (obj.MenuID == 15)//E-Parts Catelogue
+								{
+									if (Convert.ToString(Session["OperationType"]) == "D")
+									{
+										<a href="@Url.Action("Dashboard","Dashboard",new { Area=""})" data-nav-label="@obj.Menu" class="mobile-nav-link nav-active flex flex-col items-center gap-1.5 p-2.5 rounded-xl transition-all active:scale-95">
+											<i data-lucide="truck" class="w-5 h-5"></i>
+											<span class="text-[10px] font-medium">@obj.Menu</span>
+										</a>
+									}
+									else
+									{
+										<a href="@Url.Action("Dashboard","Dashboard",new { Area=""})" data-nav-label="Parts Catalogue" class="mobile-nav-link nav-active flex flex-col items-center gap-1.5 p-2.5 rounded-xl transition-all active:scale-95">
+											<i data-lucide="headphones" class="w-5 h-5"></i>
+											<span class="text-[10px] font-medium">Parts Catalogue</span>
+										</a>
+									}
+								}
+								else if (obj.MenuID == 122)//CRM
+								{
+									if (Convert.ToInt32(Session["RoleID"]) == 100 || Convert.ToInt32(Session["RoleID"]) == 20)
+									{
+										<a href="@Url.Action("Dashboard","Dashboard",new { Area=""})" data-nav-label="@obj.Menu" class="mobile-nav-link nav-active flex flex-col items-center gap-1.5 p-2.5 rounded-xl transition-all active:scale-95">
+											<i data-lucide="file-text" class="w-5 h-5"></i>
+											<span class="text-[10px] font-medium">@obj.Menu</span>
+										</a>
+									}
+									else if (Session["AssignedUserLevelID"] != null)
+									{
+										if (Convert.ToString(Session["AssignedUserLevelID"]).Split(',').Length > 0)
+										{
+											<a href="@Url.Action("Dashboard","Dashboard",new { Area=""})" data-nav-label="@obj.Menu" class="mobile-nav-link nav-active flex flex-col items-center gap-1.5 p-2.5 rounded-xl transition-all active:scale-95">
+												<i data-lucide="file-text" class="w-5 h-5"></i>
+												<span class="text-[10px] font-medium">@obj.Menu</span>
+											</a>
+										}
+									}
+								}
+								else
+								{
+									<a href="@Url.Action("Dashboard","Dashboard",new { Area=""})" data-nav-label="@obj.Menu" class="mobile-nav-link nav-active flex flex-col items-center gap-1.5 p-2.5 rounded-xl transition-all active:scale-95">
+										<i data-lucide="headphones" class="w-5 h-5"></i>
+										<span class="text-[10px] font-medium">@obj.Menu</span>
+									</a>
+								}
+							}
+							else
+							{
+								if (obj.MenuID != 1)
+								{
+									if (obj.MenuID == 8)//customer care
+									{
+										if (Convert.ToString(Session["OperationType"]) == "D")
+										{
+											<a href="@Url.Action("Dashboard","Dashboard",new { Area=""})" data-nav-label="@obj.Menu" class="mobile-nav-link nav-active flex flex-col items-center gap-1.5 p-2.5 rounded-xl transition-all active:scale-95">
+												<i data-lucide="headphones" class="w-5 h-5"></i>
+												<span class="text-[10px] font-medium">@obj.Menu</span>
+											</a>
+										}
+										else
+										{
+
+											<a href="@Url.Action("Dashboard","Dashboard",new { Area=""})" data-nav-label="Parts Operations" class="mobile-nav-link nav-active flex flex-col items-center gap-1.5 p-2.5 rounded-xl transition-all active:scale-95">
+												<i data-lucide="headphones" class="w-5 h-5"></i>
+												<span class="text-[10px] font-medium">Parts Operations</span>
+											</a>
+
+										}
+									}
+									else if (obj.MenuID == 13)//logistics
+									{
+										<a href="@Url.Action("Dashboard","Dashboard",new { Area=""})" data-nav-label="@obj.Menu" class="mobile-nav-link nav-active flex flex-col items-center gap-1.5 p-2.5 rounded-xl transition-all active:scale-95">
+											<i data-lucide="truck" class="w-5 h-5"></i>
+											<span class="text-[10px] font-medium">@obj.Menu</span>
+										</a>
+									}
+									else if (obj.MenuID == 10)//Reports
+									{
+										<a href="@Url.Action("Dashboard","Dashboard",new { Area=""})" data-nav-label="@obj.Menu" class="mobile-nav-link nav-active flex flex-col items-center gap-1.5 p-2.5 rounded-xl transition-all active:scale-95">
+											<i data-lucide="bar-chart-3" class="w-5 h-5"></i>
+											<span class="text-[10px] font-medium">@obj.Menu</span>
+										</a>
+									}
+									else if (obj.MenuID == 15)//E-Parts Catelogue
+									{
+										if (Convert.ToString(Session["OperationType"]) == "D")
+										{
+											<a href="@Url.Action("Dashboard","Dashboard",new { Area=""})" data-nav-label="@obj.Menu" class="mobile-nav-link nav-active flex flex-col items-center gap-1.5 p-2.5 rounded-xl transition-all active:scale-95">
+												<i data-lucide="truck" class="w-5 h-5"></i>
+												<span class="text-[10px] font-medium">@obj.Menu</span>
+											</a>
+										}
+										else
+										{
+											<a href="@Url.Action("Dashboard","Dashboard",new { Area=""})" data-nav-label="Parts Catalogue" class="mobile-nav-link nav-active flex flex-col items-center gap-1.5 p-2.5 rounded-xl transition-all active:scale-95">
+												<i data-lucide="truck" class="w-5 h-5"></i>
+												<span class="text-[10px] font-medium">Parts Catalogue</span>
+											</a>
+
+										}
+									}
+									else if (obj.MenuID == 122)//CRM
+									{
+										if (Convert.ToInt32(Session["RoleID"]) == 100 || Convert.ToInt32(Session["RoleID"]) == 20)
+										{
+											<a href="@Url.Action("Dashboard","Dashboard",new { Area=""})" data-nav-label="@obj.Menu" class="mobile-nav-link nav-active flex flex-col items-center gap-1.5 p-2.5 rounded-xl transition-all active:scale-95">
+												<i data-lucide="file-text" class="w-5 h-5"></i>
+												<span class="text-[10px] font-medium">@obj.Menu</span>
+											</a>
+										}
+										else if (Session["AssignedUserLevelID"] != null)
+										{
+											if (Convert.ToString(Session["AssignedUserLevelID"]).Split(',').Length > 0)
+											{
+												<a href="@Url.Action("Dashboard","Dashboard",new { Area=""})" data-nav-label="@obj.Menu" class="mobile-nav-link nav-active flex flex-col items-center gap-1.5 p-2.5 rounded-xl transition-all active:scale-95">
+													<i data-lucide="file-text" class="w-5 h-5"></i>
+													<span class="text-[10px] font-medium">@obj.Menu</span>
+												</a>
+											}
+										}
+									}
+								}
+							}
+						}
+						else
+						{
+							if (obj.MenuID == 8)//customer care
+							{
+								<a href="@Url.Action("Dashboard","Dashboard",new { Area=""})" data-nav-label="@obj.Menu" class="mobile-nav-link nav-active flex flex-col items-center gap-1.5 p-2.5 rounded-xl transition-all active:scale-95">
+									<i data-lucide="headphones" class="w-5 h-5"></i>
+									<span class="text-[10px] font-medium">@obj.Menu</span>
+								</a>
+							}
+							else if (obj.MenuID == 6)//Insurance Claim
+							{
+								<a href="@Url.Action("Dashboard","Dashboard",new { Area=""})" data-nav-label="@obj.Menu" class="mobile-nav-link nav-active flex flex-col items-center gap-1.5 p-2.5 rounded-xl transition-all active:scale-95">
+									<i data-lucide="shield" class="w-5 h-5"></i>
+									<span class="text-[10px] font-medium">@obj.Menu</span>
+								</a>
+							}
+							else if (obj.MenuID == 92)//Reports
+							{
+
+								<a href="@Url.Action("Dashboard","Dashboard",new { Area=""})" data-nav-label="@obj.Menu" class="mobile-nav-link nav-active flex flex-col items-center gap-1.5 p-2.5 rounded-xl transition-all active:scale-95">
+									<i data-lucide="bar-chart-3" class="w-5 h-5"></i>
+									<span class="text-[10px] font-medium">@obj.Menu</span>
+								</a>
+							}
+							else if (obj.MenuID == 75)//Quality PPM
+							{
+								<a href="@Url.Action("Dashboard","Dashboard",new { Area=""})" data-nav-label="@obj.Menu" class="mobile-nav-link nav-active flex flex-col items-center gap-1.5 p-2.5 rounded-xl transition-all active:scale-95">
+									<i data-lucide="shield" class="w-5 h-5"></i>
+									<span class="text-[10px] font-medium">@obj.Menu</span>
+								</a>
+							}
+							else if (obj.MenuID == 13)//logistics
+							{
+								<a href="@Url.Action("Dashboard","Dashboard",new { Area=""})" data-nav-label="@obj.Menu" class="mobile-nav-link nav-active flex flex-col items-center gap-1.5 p-2.5 rounded-xl transition-all active:scale-95">
+									<i data-lucide="truck" class="w-5 h-5"></i>
+									<span class="text-[10px] font-medium">@obj.Menu</span>
+								</a>
+							}
+							else if (obj.MenuID == 10)//Reports
+							{
+								<a href="@Url.Action("Dashboard","Dashboard",new { Area=""})" data-nav-label="@obj.Menu" class="mobile-nav-link nav-active flex flex-col items-center gap-1.5 p-2.5 rounded-xl transition-all active:scale-95">
+									<i data-lucide="bar-chart-3" class="w-5 h-5"></i>
+									<span class="text-[10px] font-medium">@obj.Menu</span>
+								</a>
+							}
+							else if (obj.MenuID == 15)//E-Parts Catelogue
+							{
+								<a href="@Url.Action("Dashboard","Dashboard",new { Area=""})" data-nav-label="@obj.Menu" class="mobile-nav-link nav-active flex flex-col items-center gap-1.5 p-2.5 rounded-xl transition-all active:scale-95">
+									<i data-lucide="truck" class="w-5 h-5"></i>
+									<span class="text-[10px] font-medium">@obj.Menu</span>
+								</a>
+							}
+							else if (obj.MenuID == 122)//CRM
+							{
+								if (Convert.ToInt32(Session["RoleID"]) == 100)
+								{
+									<a href="@Url.Action("Dashboard","Dashboard",new { Area=""})" data-nav-label="@obj.Menu" class="mobile-nav-link nav-active flex flex-col items-center gap-1.5 p-2.5 rounded-xl transition-all active:scale-95">
+										<i data-lucide="file-text" class="w-5 h-5"></i>
+										<span class="text-[10px] font-medium">@obj.Menu</span>
+									</a>
+								}
+								else if (Session["AssignedUserLevelID"] != null)
+								{
+									if (Convert.ToString(Session["AssignedUserLevelID"]).Split(',').Length > 0)
+									{
+										<a href="@Url.Action("Dashboard","Dashboard",new { Area=""})" data-nav-label="@obj.Menu" class="mobile-nav-link nav-active flex flex-col items-center gap-1.5 p-2.5 rounded-xl transition-all active:scale-95">
+											<i data-lucide="file-text" class="w-5 h-5"></i>
+											<span class="text-[10px] font-medium">@obj.Menu</span>
+										</a>
+									}
+								}
+							}
+							else
+							{
+								<a href="@Url.Action("Dashboard","Dashboard",new { Area=""})" data-nav-label="@obj.Menu" class="mobile-nav-link nav-active flex flex-col items-center gap-1.5 p-2.5 rounded-xl transition-all active:scale-95">
+									<i data-lucide="headphones" class="w-5 h-5"></i>
+									<span class="text-[10px] font-medium">@obj.Menu</span>
+								</a>
+							}
+						}
+					}
+				}
+			}
+
+
+
+
+
+			@*<a href="dashboard.html" data-nav-label="Dashboard" class="mobile-nav-link nav-active flex flex-col items-center gap-1.5 p-2.5 rounded-xl transition-all active:scale-95">
+			<i data-lucide="layout-dashboard" class="w-5 h-5"></i>
+			<span class="text-[10px] font-medium">Dashboard</span>
+		</a>
+		<a href="dashboard.html?nav=Analytics" data-nav-label="Analytics" class="mobile-nav-link flex flex-col items-center gap-1.5 p-2.5 rounded-xl transition-all active:scale-95">
+			<i data-lucide="bar-chart-3" class="w-5 h-5"></i>
+			<span class="text-[10px] font-medium">Analytics</span>
+		</a>
+		<a href="crm.html" data-nav-label="CRM" class="mobile-nav-link flex flex-col items-center gap-1.5 p-2.5 rounded-xl transition-all active:scale-95">
+			<i data-lucide="file-text" class="w-5 h-5"></i>
+			<span class="text-[10px] font-medium">CRM</span>
+		</a>
+		<a href="dashboard.html?nav=Masters" data-nav-label="Masters" class="mobile-nav-link flex flex-col items-center gap-1.5 p-2.5 rounded-xl transition-all active:scale-95">
+			<i data-lucide="graduation-cap" class="w-5 h-5"></i>
+			<span class="text-[10px] font-medium">Masters</span>
+		</a>
+		<a href="dashboard.html?nav=Feedback" data-nav-label="Feedback" class="mobile-nav-link flex flex-col items-center gap-1.5 p-2.5 rounded-xl transition-all active:scale-95">
+			<i data-lucide="message-square" class="w-5 h-5"></i>
+			<span class="text-[10px] font-medium">Feedback</span>
+		</a>*@
+		</div>
+    </div>
+
+    <div id="content-shell" class="min-h-screen flex flex-col">
+        <!-- Topbar -->
+        <header id="topbar" class="bg-white/95 border-slate-200 dark:bg-[#0f0819]/95 dark:border-white/5 backdrop-blur-xl border-b fixed top-0 right-0 z-[300] px-6 lg:px-8 py-3 hidden lg:block shadow-sm dark:shadow-lg">
+            <div class="flex items-center justify-between gap-6">
+                <div class="flex-1">
+                    <h2 class="text-base font-bold bg-gradient-to-r from-[#e31837] via-[#ff4757] to-[#ff6b6b] bg-clip-text text-transparent">MDARPAN 6.0</h2>
+                    @*<p class="text-xs text-slate-500 dark:text-white/60 font-normal mt-0.5 flex items-center gap-2">
+                        <span class="w-1.5 h-1.5 bg-gradient-to-r from-green-500 to-emerald-500 rounded-full animate-pulse"></span>
+                        Welcome, Thursday, August 7, 2026
+                    </p>*@
+                </div>
+
+                <div class="flex items-center gap-6">
+                    <div class="hidden md:flex items-center gap-2 bg-slate-100 border-slate-200 dark:bg-white/5 dark:border-white/10 border focus-within:border-[#e31837] focus-within:shadow-lg focus-within:shadow-red-500/20 px-3 py-2 rounded-lg transition-all group">
+                        <i data-lucide="search" class="w-4 h-4 text-slate-400 dark:text-white/40 group-focus-within:text-[#e31837] transition-colors"></i>
+                        <input type="text" placeholder="Search..." class="bg-transparent border-none outline-none text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-white/40 w-40 lg:w-52" />
+                    </div>
+
+                    <button data-theme-toggle aria-label="Switch theme" class="relative w-11 h-6 rounded-full bg-slate-200 dark:bg-white/10 border border-slate-300 dark:border-white/10 transition-colors hover:bg-slate-300 dark:hover:bg-white/15">
+                        <span data-theme-pill class="absolute top-0.5 translate-x-0.5 flex items-center justify-center w-5 h-5 rounded-full shadow-md transition-transform duration-300">
+                            <i data-icon-sun data-lucide="sun" class="w-3 h-3 text-white"></i>
+                            <i data-icon-moon data-lucide="moon" class="w-3 h-3 text-white hidden"></i>
+                        </span>
+                    </button>
+
+                    <div class="relative">
+                        <button id="notif-toggle" class="relative cursor-pointer hover:scale-110 active:scale-95 transition-transform">
+                            <i data-lucide="bell" class="w-5 h-5 text-slate-600 hover:text-slate-900 dark:text-white/70 dark:hover:text-white transition-colors"></i>
+                            <span class="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 bg-gradient-to-br from-[#e31837] to-[#ff6b6b] rounded-full border-2 border-white dark:border-[#0f0819] animate-pulse shadow-lg"></span>
+                        </button>
+
+                        <div id="notif-panel" class="hidden absolute right-0 top-full mt-3 w-96 bg-white/95 dark:bg-slate-900/95 backdrop-blur-2xl border border-slate-200 dark:border-white/10 shadow-[0_20px_60px_rgba(0,0,0,0.15)] dark:shadow-[0_20px_60px_rgba(0,0,0,0.6)] rounded-3xl overflow-hidden z-50">
+                            <div class="absolute -top-16 -right-12 w-44 h-44 bg-[#e31837]/15 dark:bg-[#e31837]/25 rounded-full blur-3xl pointer-events-none"></div>
+                            <div class="absolute -bottom-16 -left-12 w-44 h-44 bg-indigo-500/10 dark:bg-indigo-500/15 rounded-full blur-3xl pointer-events-none"></div>
+
+                            <div class="relative p-5 border-b border-slate-200 dark:border-white/10 bg-gradient-to-r from-slate-50 dark:from-white/[0.03] to-transparent flex items-center justify-between">
+                                <div class="flex items-center gap-2.5">
+                                    <div class="p-2 bg-gradient-to-br from-[#e31837] to-[#ff6b6b] rounded-xl shadow-lg shadow-red-500/30 ring-1 ring-white/10">
+                                        <i data-lucide="bell" class="w-4 h-4 text-white"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-sm font-semibold text-slate-900 dark:text-white">Notifications</p>
+                                        <p class="text-[10px] text-slate-500 dark:text-white/50 mt-0.5">Latest updates</p>
+                                    </div>
+                                </div>
+                                <span class="inline-flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wider bg-rose-500/10 dark:bg-rose-500/15 text-rose-600 dark:text-rose-300 border border-rose-500/30 px-2.5 py-1 rounded-full">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-rose-500 dark:bg-rose-400 animate-pulse"></span>
+                                    3 New
+                                </span>
+                            </div>
+
+                            <div class="relative max-h-96 overflow-y-auto">
+                                <button class="w-full text-left px-5 py-4 hover:bg-slate-50 dark:hover:bg-white/[0.04] transition-all border-b border-slate-100 dark:border-white/5 group">
+                                    <div class="flex gap-3 items-start">
+                                        <div class="w-2 h-2 bg-gradient-to-br from-[#e31837] to-[#ff6b6b] rounded-full mt-2 flex-shrink-0 group-hover:scale-125 transition-transform shadow-lg shadow-red-500/50"></div>
+                                        <div class="flex-1 min-w-0">
+                                            <p class="text-sm font-medium text-slate-900 dark:text-white group-hover:text-rose-600 dark:group-hover:text-rose-200 transition-colors">New SBU Bulletin Posted</p>
+                                            <p class="text-xs text-slate-600 dark:text-white/60 mt-1 leading-relaxed">Escalation Matrix - Logistics has been updated</p>
+                                            <p class="text-[11px] text-slate-400 dark:text-white/40 mt-1.5 font-mono">10 minutes ago</p>
+                                        </div>
+                                    </div>
+                                </button>
+                                <button class="w-full text-left px-5 py-4 hover:bg-slate-50 dark:hover:bg-white/[0.04] transition-all border-b border-slate-100 dark:border-white/5 group">
+                                    <div class="flex gap-3 items-start">
+                                        <div class="w-2 h-2 bg-gradient-to-br from-[#e31837] to-[#ff6b6b] rounded-full mt-2 flex-shrink-0 group-hover:scale-125 transition-transform shadow-lg shadow-red-500/50"></div>
+                                        <div class="flex-1 min-w-0">
+                                            <p class="text-sm font-medium text-slate-900 dark:text-white group-hover:text-rose-600 dark:group-hover:text-rose-200 transition-colors">Task Reminder</p>
+                                            <p class="text-xs text-slate-600 dark:text-white/60 mt-1 leading-relaxed">Complete Q1 Performance Review by tomorrow</p>
+                                            <p class="text-[11px] text-slate-400 dark:text-white/40 mt-1.5 font-mono">2 hours ago</p>
+                                        </div>
+                                    </div>
+                                </button>
+                                <button class="w-full text-left px-5 py-4 hover:bg-slate-50 dark:hover:bg-white/[0.04] transition-all group">
+                                    <div class="flex gap-3 items-start">
+                                        <div class="w-2 h-2 bg-gradient-to-br from-[#e31837] to-[#ff6b6b] rounded-full mt-2 flex-shrink-0 group-hover:scale-125 transition-transform shadow-lg shadow-red-500/50"></div>
+                                        <div class="flex-1 min-w-0">
+                                            <p class="text-sm font-medium text-slate-900 dark:text-white group-hover:text-rose-600 dark:group-hover:text-rose-200 transition-colors">System Update</p>
+                                            <p class="text-xs text-slate-600 dark:text-white/60 mt-1 leading-relaxed">MDARPAN 6.0 will undergo maintenance tonight at 11 PM</p>
+                                            <p class="text-[11px] text-slate-400 dark:text-white/40 mt-1.5 font-mono">5 hours ago</p>
+                                        </div>
+                                    </div>
+                                </button>
+                            </div>
+
+                            <div class="relative p-4 border-t border-slate-200 dark:border-white/10 bg-gradient-to-r from-slate-50 dark:from-white/[0.03] to-transparent">
+                                <button class="w-full text-center text-sm font-semibold bg-gradient-to-r from-[#e31837] to-[#ff6b6b] dark:from-[#ff6b6b] dark:to-amber-300 bg-clip-text text-transparent hover:opacity-80 py-1.5 transition-opacity">
+                                    View All Notifications →
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="relative">
+                        <button id="user-menu-toggle" class="cursor-pointer hover:scale-110 active:scale-95 transition-transform">
+                            <div class="w-8 h-8 bg-gradient-to-br from-[#e31837] via-[#ff4757] to-[#ff6b6b] rounded-full flex items-center justify-center shadow-lg">
+								<span class="text-white text-xs font-bold">@DealerCode.ToString().Substring(0, 1)</span>
+                            </div>
+                        </button>
+
+                        <div id="user-menu-panel" class="hidden absolute right-0 top-full mt-3 w-72 bg-white/95 dark:bg-slate-900/95 backdrop-blur-2xl border border-slate-200 dark:border-white/10 shadow-[0_20px_60px_rgba(0,0,0,0.15)] dark:shadow-[0_20px_60px_rgba(0,0,0,0.6)] rounded-3xl overflow-hidden z-50">
+                            <div class="absolute -top-16 -right-12 w-44 h-44 bg-[#e31837]/15 dark:bg-[#e31837]/25 rounded-full blur-3xl pointer-events-none"></div>
+                            <div class="absolute -bottom-20 -left-12 w-44 h-44 bg-violet-500/10 dark:bg-violet-500/20 rounded-full blur-3xl pointer-events-none"></div>
+
+                            <div class="relative p-5 border-b border-slate-200 dark:border-white/10 bg-gradient-to-r from-slate-50 dark:from-white/[0.03] to-transparent">
+                                <div class="flex items-center gap-4">
+                                    <div class="w-14 h-14 bg-gradient-to-br from-[#e31837] via-[#ff4757] to-[#ff6b6b] rounded-2xl flex items-center justify-center shadow-xl shadow-red-500/30 ring-1 ring-white/10">
+                                        <span class="text-white text-lg font-semibold">@DealerCode.ToString().Substring(0,1)</span>
+                                    </div>
+                                    <div class="flex-1 min-w-0">
+										<p class="text-sm font-semibold text-slate-900 dark:text-white">@DealerCode</p>
+                                        <p class="text-[11px] text-slate-500 dark:text-white/50 mt-0.5 font-mono truncate">@Session["ManagerEmailID"]</p>
+                                        <span class="inline-flex items-center gap-1.5 mt-2 px-2 py-0.5 bg-violet-500/10 dark:bg-violet-500/15 border border-violet-500/30 rounded-full text-[10px] font-semibold uppercase tracking-wider text-violet-600 dark:text-violet-300">
+                                            <span class="w-1.5 h-1.5 bg-violet-500 dark:bg-violet-400 rounded-full animate-pulse"></span>
+                                            @Session["RoleDesc"]
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="relative py-2">
+                                <button class="w-full text-left px-5 py-2.5 text-sm text-slate-600 dark:text-white/70 hover:bg-slate-50 dark:hover:bg-white/[0.04] hover:text-slate-900 dark:hover:text-white transition-all flex items-center gap-3 group">
+                                    <div class="w-8 h-8 rounded-lg bg-slate-100 border-slate-200 dark:bg-white/5 dark:border-white/10 border group-hover:bg-gradient-to-br group-hover:from-[#e31837] group-hover:to-[#ff6b6b] group-hover:border-transparent flex items-center justify-center transition-all">
+                                        <i data-lucide="user-circle" class="w-4 h-4 text-slate-500 dark:text-white/60 group-hover:text-white transition-colors"></i>
+                                    </div>
+                                    <span class="font-medium">Profile</span>
+                                </button>
+                                <button class="w-full text-left px-5 py-2.5 text-sm text-slate-600 dark:text-white/70 hover:bg-slate-50 dark:hover:bg-white/[0.04] hover:text-slate-900 dark:hover:text-white transition-all flex items-center gap-3 group">
+                                    <div class="w-8 h-8 rounded-lg bg-slate-100 border-slate-200 dark:bg-white/5 dark:border-white/10 border group-hover:bg-gradient-to-br group-hover:from-[#e31837] group-hover:to-[#ff6b6b] group-hover:border-transparent flex items-center justify-center transition-all">
+                                        <i data-lucide="settings" class="w-4 h-4 text-slate-500 dark:text-white/60 group-hover:text-white transition-colors"></i>
+                                    </div>
+                                    <span class="font-medium">Settings</span>
+                                </button>
+
+                                <div class="border-t border-slate-200 dark:border-white/10 my-2 mx-4"></div>
+
+                                <button data-logout class="w-full text-left px-5 py-2.5 text-sm text-rose-600 dark:text-rose-300 hover:bg-rose-50 dark:hover:bg-rose-500/[0.08] hover:text-rose-700 dark:hover:text-rose-200 transition-all flex items-center gap-3 font-medium group">
+                                    <div class="w-8 h-8 rounded-lg bg-rose-500/10 dark:bg-rose-500/15 border border-rose-500/30 group-hover:bg-gradient-to-br group-hover:from-[#e31837] group-hover:to-[#ff6b6b] group-hover:border-transparent flex items-center justify-center transition-all">
+                                        <i data-lucide="log-out" class="w-4 h-4 text-rose-500 dark:text-rose-300 group-hover:text-white transition-colors"></i>
+                                    </div>
+                                    <span>Logout</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main class="flex-1 px-4 lg:px-6 pb-4 pt-[76px] lg:pt-[84px] min-h-0 flex flex-col">
+            <div class="flex-1 flex flex-col gap-3 min-h-0">
+
+                <!-- Hero band -->
+				<section class="grid grid-cols-12 gap-3 flex-shrink-0" style="height:208px">
+					<!-- Greeting -->
+					<div class="col-span-12 lg:col-span-5 relative overflow-hidden rounded-2xl bg-gradient-to-br from-white via-rose-50 to-white dark:from-slate-900 dark:via-[#1a1030] dark:to-slate-900 border border-slate-200 dark:border-transparent shadow-[0_2px_12px_rgba(0,0,0,0.06)] dark:shadow-[0_2px_12px_rgba(0,0,0,0.15)] p-5 flex flex-col justify-between">
+						<div class="absolute -top-16 -right-10 w-56 h-56 bg-[#e31837]/15 dark:bg-[#e31837]/25 rounded-full blur-3xl"></div>
+						<div class="absolute -bottom-20 -left-10 w-56 h-56 bg-indigo-500/10 dark:bg-indigo-500/20 rounded-full blur-3xl"></div>
+						<div class="absolute inset-0 opacity-[0.04] dark:opacity-[0.06]" style="background-image: linear-gradient(rgba(15,23,42,.35) 1px, transparent 1px), linear-gradient(90deg, rgba(15,23,42,.35) 1px, transparent 1px); background-size: 24px 24px;"></div>
+
+						<div class="relative">
+							<div class="flex items-center gap-2 mb-3">
+								<div class="w-1 h-4 bg-[#e31837] rounded-full"></div>
+								<span id="greeting-date" class="text-slate-500 dark:text-white/60 text-[10px] font-semibold tracking-[0.25em] uppercase"></span>
+							</div>
+							<h1 class="text-slate-900 dark:text-white text-xl font-semibold leading-tight mb-1">
+								<span id="greeting-word"></span>, <span class="bg-gradient-to-r from-[#e31837] to-[#ff6b6b] dark:from-[#ff6b6b] dark:to-amber-300 bg-clip-text text-transparent">@DealerCode</span>
+							</h1>
+							<p class="text-slate-500 dark:text-white/60 text-[11px]">Here's what's happening in your workspace today.</p>
+						</div>
+
+						<div class="relative grid grid-cols-3 gap-2">
+							<div class="relative overflow-hidden bg-white dark:bg-white/5 backdrop-blur-md rounded-xl border border-slate-200 dark:border-white/10 px-3 py-2.5">
+								<div class="absolute -top-4 -right-4 w-12 h-12 rounded-full bg-gradient-to-br from-orange-500 to-rose-500 opacity-30 blur-xl"></div>
+								<div class="relative flex items-center gap-2 mb-1">
+									<div class="w-5 h-5 rounded-md bg-gradient-to-br from-orange-500 to-rose-500 flex items-center justify-center">
+										<i data-lucide="flame" class="w-3 h-3 text-white"></i>
+									</div>
+									<span class="text-slate-500 dark:text-white/50 text-[9px] font-semibold tracking-widest uppercase">Streak</span>
+								</div>
+								<p class="relative text-slate-900 dark:text-white text-sm font-semibold leading-none">12d</p>
+							</div>
+							<div class="relative overflow-hidden bg-white dark:bg-white/5 backdrop-blur-md rounded-xl border border-slate-200 dark:border-white/10 px-3 py-2.5">
+								<div class="absolute -top-4 -right-4 w-12 h-12 rounded-full bg-gradient-to-br from-amber-400 to-yellow-500 opacity-30 blur-xl"></div>
+								<div class="relative flex items-center gap-2 mb-1">
+									<div class="w-5 h-5 rounded-md bg-gradient-to-br from-amber-400 to-yellow-500 flex items-center justify-center">
+										<i data-lucide="trophy" class="w-3 h-3 text-white"></i>
+									</div>
+									<span class="text-slate-500 dark:text-white/50 text-[9px] font-semibold tracking-widest uppercase">Rank</span>
+								</div>
+								<p class="relative text-slate-900 dark:text-white text-sm font-semibold leading-none">Gold</p>
+							</div>
+							<div class="relative overflow-hidden bg-white dark:bg-white/5 backdrop-blur-md rounded-xl border border-slate-200 dark:border-white/10 px-3 py-2.5">
+								<div class="absolute -top-4 -right-4 w-12 h-12 rounded-full bg-gradient-to-br from-fuchsia-500 to-pink-500 opacity-30 blur-xl"></div>
+								<div class="relative flex items-center gap-2 mb-1">
+									<div class="w-5 h-5 rounded-md bg-gradient-to-br from-fuchsia-500 to-pink-500 flex items-center justify-center">
+										<i data-lucide="sparkles" class="w-3 h-3 text-white"></i>
+									</div>
+									<span class="text-slate-500 dark:text-white/50 text-[9px] font-semibold tracking-widest uppercase">XP</span>
+								</div>
+								<p class="relative text-slate-900 dark:text-white text-sm font-semibold leading-none">4,820</p>
+							</div>
+						</div>
+					</div>
+
+					<!-- MISBE slideshow -->
+					<div id="slideshow" class="col-span-12 lg:col-span-7 relative overflow-hidden rounded-2xl shadow-[0_2px_12px_rgba(0,0,0,0.10)] group cursor-pointer bg-slate-900">
+						<img id="slide-image" alt="" onerror="this.style.visibility='hidden'" onload="this.style.visibility='visible'" class="absolute inset-0 w-full h-full object-cover text-transparent transition-opacity duration-500" />
+						<div class="absolute inset-0 bg-gradient-to-r from-slate-950/90 via-slate-950/60 to-slate-950/20"></div>
+						<div class="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-slate-950/70 to-transparent"></div>
+
+						<div class="relative h-full p-5 flex flex-col justify-between">
+							<div class="flex items-start justify-between">
+								<span class="inline-flex items-center gap-1.5 bg-white/10 backdrop-blur-md px-2.5 py-1 rounded-full border border-white/20">
+									<span class="p-0.5 bg-gradient-to-br from-[#e31837] to-[#ff6b6b] rounded">
+										<i data-lucide="trending-up" class="w-2.5 h-2.5 text-white"></i>
+									</span>
+									<span class="text-white text-[10px] font-semibold tracking-[0.15em] uppercase">MISBE</span>
+								</span>
+								<div class="flex items-center gap-1.5">
+									<span id="slide-tag" class="text-white text-[11px] font-semibold px-3 py-1 rounded-full shadow-lg"></span>
+									<span class="bg-black/30 backdrop-blur-sm text-white/80 text-[10px] font-mono px-2 py-1 rounded-full border border-white/10">
+										<span id="slide-index">1</span> / <span id="slide-total">0</span>
+									</span>
+								</div>
+							</div>
+
+							<div class="max-w-md">
+								<div class="flex items-center gap-1.5 mb-1">
+									<i data-lucide="sparkles" class="w-3 h-3 text-yellow-400"></i>
+									<span class="text-yellow-300 text-[9px] font-semibold tracking-[0.2em] uppercase">Mahindra Institute of Spares Business Excellence</span>
+								</div>
+								<h2 id="slide-title" class="text-white font-semibold text-xl leading-tight mb-1 drop-shadow-md"></h2>
+								<p id="slide-subtitle" class="text-white/80 text-xs mb-3"></p>
+
+							</div>
+
+							<div class="flex items-center justify-between">
+								<div id="slide-dots" class="flex gap-1.5 flex-wrap max-w-[70%]"></div>
+								<div class="flex gap-1.5">
+									<button id="slide-prev" class="w-7 h-7 bg-white/10 hover:bg-white/25 backdrop-blur-sm rounded-lg flex items-center justify-center border border-white/20">
+										<i data-lucide="chevron-left" class="w-3.5 h-3.5 text-white"></i>
+									</button>
+									<button id="slide-next" class="w-7 h-7 bg-white/10 hover:bg-white/25 backdrop-blur-sm rounded-lg flex items-center justify-center border border-white/20">
+										<i data-lucide="chevron-right" class="w-3.5 h-3.5 text-white"></i>
+									</button>
+								</div>
+							</div>
+						</div>
+					</div>
+				</section>
+
+                <!-- Widget grid -->
+                <section class="grid grid-cols-12 gap-3 flex-1 min-h-0">
+                    <!-- Recommended for you -->
+                    <div class="col-span-12 md:col-span-6 lg:col-span-4 relative bg-white dark:bg-slate-900/60 backdrop-blur-xl rounded-2xl shadow-[0_2px_16px_rgba(0,0,0,0.06)] dark:shadow-[0_2px_16px_rgba(0,0,0,0.35)] border border-slate-200 dark:border-white/10 flex flex-col overflow-hidden">
+                        <div class="absolute -top-16 -right-12 w-44 h-44 bg-emerald-500/15 dark:bg-emerald-500/25 rounded-full blur-3xl pointer-events-none"></div>
+                        <div class="absolute -bottom-16 -left-16 w-40 h-40 bg-teal-500/10 dark:bg-teal-500/15 rounded-full blur-3xl pointer-events-none"></div>
+
+                        <div class="relative flex items-center gap-2.5 px-4 pt-4 pb-3 flex-shrink-0">
+                            <i data-lucide="book-open" class="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-300"></i>
+                            <span class="text-[10px] font-semibold uppercase tracking-widest text-emerald-600 dark:text-emerald-300">Recommended for You</span>
+                            <span class="ml-auto inline-flex items-center gap-1 bg-rose-500/10 dark:bg-rose-500/15 text-rose-600 dark:text-rose-300 border border-rose-500/30 text-[9px] font-semibold tracking-wider px-2 py-0.5 rounded-full">
+                                <span class="w-1 h-1 rounded-full bg-rose-500 dark:bg-rose-400 animate-pulse"></span>
+                                LIVE
+                            </span>
+                        </div>
+
+                        <div class="relative flex-1 min-h-0 px-3 pb-3 flex flex-col gap-2">
+                            <button class="flex items-center gap-3 px-3 py-2 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200 hover:border-emerald-500/40 dark:bg-white/[0.04] dark:hover:bg-white/[0.08] dark:border-white/5 dark:hover:border-emerald-500/30 transition-all text-left group flex-1">
+                                <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center flex-shrink-0 shadow-md group-hover:scale-105 transition-transform">
+                                    <i data-lucide="play" class="w-4 h-4 text-white"></i>
+                                </div>
+                                <p class="flex-1 text-xs font-medium text-slate-800 dark:text-white/85 truncate group-hover:text-slate-900 dark:group-hover:text-white transition-colors">Product Training Q1 2026</p>
+                                <span class="text-[10px] text-slate-400 dark:text-white/40 font-mono flex-shrink-0">8 min</span>
+                            </button>
+                            <button class="flex items-center gap-3 px-3 py-2 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200 hover:border-emerald-500/40 dark:bg-white/[0.04] dark:hover:bg-white/[0.08] dark:border-white/5 dark:hover:border-emerald-500/30 transition-all text-left group flex-1">
+                                <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-blue-500 to-indigo-500 flex items-center justify-center flex-shrink-0 shadow-md group-hover:scale-105 transition-transform">
+                                    <i data-lucide="book-open" class="w-4 h-4 text-white"></i>
+                                </div>
+                                <p class="flex-1 text-xs font-medium text-slate-800 dark:text-white/85 truncate group-hover:text-slate-900 dark:group-hover:text-white transition-colors">Sales Fundamentals — Mod 3</p>
+                                <span class="text-[10px] text-slate-400 dark:text-white/40 font-mono flex-shrink-0">12 min</span>
+                            </button>
+                            <button class="flex items-center gap-3 px-3 py-2 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200 hover:border-emerald-500/40 dark:bg-white/[0.04] dark:hover:bg-white/[0.08] dark:border-white/5 dark:hover:border-emerald-500/30 transition-all text-left group flex-1">
+                                <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-emerald-500 to-teal-500 flex items-center justify-center flex-shrink-0 shadow-md group-hover:scale-105 transition-transform">
+                                    <i data-lucide="bar-chart-2" class="w-4 h-4 text-white"></i>
+                                </div>
+                                <p class="flex-1 text-xs font-medium text-slate-800 dark:text-white/85 truncate group-hover:text-slate-900 dark:group-hover:text-white transition-colors">CRM Best Practices 2026</p>
+                                <span class="text-[10px] text-slate-400 dark:text-white/40 font-mono flex-shrink-0">6 min</span>
+                            </button>
+                            <button class="flex items-center gap-3 px-3 py-2 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200 hover:border-emerald-500/40 dark:bg-white/[0.04] dark:hover:bg-white/[0.08] dark:border-white/5 dark:hover:border-emerald-500/30 transition-all text-left group flex-1">
+                                <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-amber-500 to-orange-500 flex items-center justify-center flex-shrink-0 shadow-md group-hover:scale-105 transition-transform">
+                                    <i data-lucide="shield-check" class="w-4 h-4 text-white"></i>
+                                </div>
+                                <p class="flex-1 text-xs font-medium text-slate-800 dark:text-white/85 truncate group-hover:text-slate-900 dark:group-hover:text-white transition-colors">Compliance &amp; Ethics</p>
+                                <span class="text-[10px] text-slate-400 dark:text-white/40 font-mono flex-shrink-0">9 min</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- SBU Bulletine -->
+                    <div class="col-span-12 md:col-span-6 lg:col-span-4 relative rounded-2xl overflow-hidden border border-slate-200 dark:border-transparent shadow-[0_2px_12px_rgba(0,0,0,0.06)] dark:shadow-[0_2px_12px_rgba(0,0,0,0.15)] flex flex-col bg-gradient-to-br from-white via-indigo-50/40 to-white dark:from-slate-900 dark:via-slate-900 dark:to-[#1a0f2e]">
+                        <div class="absolute top-0 right-0 w-40 h-40 bg-indigo-500/10 dark:bg-indigo-500/20 rounded-full blur-3xl pointer-events-none"></div>
+                        <div class="absolute bottom-0 left-0 w-40 h-40 bg-[#e31837]/10 dark:bg-[#e31837]/15 rounded-full blur-3xl pointer-events-none"></div>
+
+                        <div class="relative flex items-center gap-2.5 px-4 pt-4 pb-3 flex-shrink-0">
+                            <i data-lucide="bell" class="w-3.5 h-3.5 text-rose-500 dark:text-rose-300"></i>
+                            <span class="text-[10px] font-semibold uppercase tracking-widest text-rose-500 dark:text-rose-300">SBU Bulletine</span>
+                            <a href="#" class="ml-auto text-[11px] font-medium text-slate-500 dark:text-white/50 hover:text-slate-900 dark:hover:text-white transition-colors inline-flex items-center gap-0.5">
+                                All <i data-lucide="arrow-up-right" class="w-3 h-3"></i>
+                            </a>
+                        </div>
+
+                        <div class="relative flex-1 min-h-0 px-3 pb-3 flex flex-col gap-2 overflow-hidden">
+                            <div class="relative flex items-center gap-3 px-3 py-2 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200 hover:border-[#e31837]/40 dark:bg-white/[0.04] dark:hover:bg-white/[0.08] dark:border-white/5 dark:hover:border-[#e31837]/30 transition-all cursor-pointer group flex-1">
+                                <div class="relative flex-shrink-0">
+                                    <i data-lucide="trending-up" class="w-4 h-4 text-emerald-600 dark:text-emerald-300"></i>
+                                    <span class="absolute -top-0.5 -right-0.5 w-1.5 h-1.5 rounded-full bg-emerald-500 dark:bg-emerald-400"></span>
+                                </div>
+                                <p class="flex-1 text-xs font-medium text-slate-800 dark:text-white/85 truncate group-hover:text-slate-900 dark:group-hover:text-white transition-colors">Escalation Matrix — Logistics</p>
+                                <span class="text-[10px] text-slate-400 dark:text-white/40 font-mono flex-shrink-0">2h</span>
+                            </div>
+                            <div class="relative flex items-center gap-3 px-3 py-2 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200 hover:border-[#e31837]/40 dark:bg-white/[0.04] dark:hover:bg-white/[0.08] dark:border-white/5 dark:hover:border-[#e31837]/30 transition-all cursor-pointer group flex-1">
+                                <div class="relative flex-shrink-0">
+                                    <i data-lucide="bell" class="w-4 h-4 text-blue-600 dark:text-blue-300"></i>
+                                    <span class="absolute -top-0.5 -right-0.5 w-1.5 h-1.5 rounded-full bg-blue-500 dark:bg-blue-400"></span>
+                                </div>
+                                <p class="flex-1 text-xs font-medium text-slate-800 dark:text-white/85 truncate group-hover:text-slate-900 dark:group-hover:text-white transition-colors">Escalation Matrix — SBU</p>
+                                <span class="text-[10px] text-slate-400 dark:text-white/40 font-mono flex-shrink-0">4h</span>
+                            </div>
+                            <div class="relative flex items-center gap-3 px-3 py-2 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200 hover:border-[#e31837]/40 dark:bg-white/[0.04] dark:hover:bg-white/[0.08] dark:border-white/5 dark:hover:border-[#e31837]/30 transition-all cursor-pointer group flex-1">
+                                <div class="relative flex-shrink-0">
+                                    <i data-lucide="alert-circle" class="w-4 h-4 text-orange-600 dark:text-orange-300"></i>
+                                    <span class="absolute -top-0.5 -right-0.5 w-1.5 h-1.5 rounded-full bg-orange-500 dark:bg-orange-400"></span>
+                                </div>
+                                <p class="flex-1 text-xs font-medium text-slate-800 dark:text-white/85 truncate group-hover:text-slate-900 dark:group-hover:text-white transition-colors">Q1 Performance Review Guidelines</p>
+                                <span class="text-[10px] text-slate-400 dark:text-white/40 font-mono flex-shrink-0">1d</span>
+                            </div>
+                            <div class="relative flex items-center gap-3 px-3 py-2 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200 hover:border-[#e31837]/40 dark:bg-white/[0.04] dark:hover:bg-white/[0.08] dark:border-white/5 dark:hover:border-[#e31837]/30 transition-all cursor-pointer group flex-1">
+                                <div class="relative flex-shrink-0">
+                                    <i data-lucide="award" class="w-4 h-4 text-rose-600 dark:text-rose-300"></i>
+                                    <span class="absolute -top-0.5 -right-0.5 w-1.5 h-1.5 rounded-full bg-rose-500 dark:bg-rose-400"></span>
+                                </div>
+                                <p class="flex-1 text-xs font-medium text-slate-800 dark:text-white/85 truncate group-hover:text-slate-900 dark:group-hover:text-white transition-colors">Sales Target Achievement Report</p>
+                                <span class="text-[10px] text-slate-400 dark:text-white/40 font-mono flex-shrink-0">2d</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quick Links + Events -->
+                    <div class="col-span-12 lg:col-span-4 flex flex-col gap-3 min-h-0">
+                        <div class="relative bg-white dark:bg-slate-900/60 backdrop-blur-xl rounded-2xl shadow-[0_2px_16px_rgba(0,0,0,0.06)] dark:shadow-[0_2px_16px_rgba(0,0,0,0.35)] border border-slate-200 dark:border-white/10 flex flex-col overflow-hidden flex-1 min-h-0">
+                            <div class="absolute -top-10 -right-8 w-36 h-36 bg-rose-500/15 dark:bg-rose-500/25 rounded-full blur-3xl pointer-events-none"></div>
+                            <div class="absolute -bottom-8 -left-8 w-32 h-32 bg-pink-500/10 dark:bg-pink-500/15 rounded-full blur-3xl pointer-events-none"></div>
+
+                            <div class="relative flex items-center gap-2.5 px-3.5 pt-3 pb-2 flex-shrink-0">
+                                <i data-lucide="link" class="w-3.5 h-3.5 text-rose-500 dark:text-rose-300"></i>
+                                <span class="text-[10px] font-semibold uppercase tracking-widest text-rose-500 dark:text-rose-300">Quick Links</span>
+                                <a href="#" class="ml-auto text-[11px] font-medium text-slate-500 dark:text-white/50 hover:text-slate-900 dark:hover:text-white transition-colors inline-flex items-center gap-0.5">
+                                    All <i data-lucide="arrow-up-right" class="w-3 h-3"></i>
+                                </a>
+                            </div>
+
+                            <div class="relative flex-1 min-h-0 px-3 pb-3 grid grid-cols-2 gap-1.5">
+                                <button class="flex items-center gap-2 px-2 py-1.5 rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200 hover:border-rose-500/40 dark:bg-white/[0.04] dark:hover:bg-white/[0.08] dark:border-white/5 dark:hover:border-rose-500/30 transition-all text-left group">
+                                    <div class="w-7 h-7 rounded-md bg-gradient-to-br from-pink-500 to-rose-500 flex items-center justify-center flex-shrink-0 shadow-md group-hover:scale-110 transition-transform">
+                                        <i data-lucide="file-text" class="w-3.5 h-3.5 text-white"></i>
+                                    </div>
+                                    <span class="flex-1 min-w-0 text-[11px] font-medium text-slate-800 dark:text-white truncate group-hover:text-rose-600 dark:group-hover:text-rose-200 transition-colors">SBU Survey Link</span>
+                                </button>
+                                <button class="flex items-center gap-2 px-2 py-1.5 rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200 hover:border-rose-500/40 dark:bg-white/[0.04] dark:hover:bg-white/[0.08] dark:border-white/5 dark:hover:border-rose-500/30 transition-all text-left group">
+                                    <div class="w-7 h-7 rounded-md bg-gradient-to-br from-blue-500 to-indigo-500 flex items-center justify-center flex-shrink-0 shadow-md group-hover:scale-110 transition-transform">
+                                        <i data-lucide="message-circle" class="w-3.5 h-3.5 text-white"></i>
+                                    </div>
+                                    <span class="flex-1 min-w-0 text-[11px] font-medium text-slate-800 dark:text-white truncate group-hover:text-rose-600 dark:group-hover:text-rose-200 transition-colors">Customer's Feedback</span>
+                                </button>
+                                <button class="flex items-center gap-2 px-2 py-1.5 rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200 hover:border-rose-500/40 dark:bg-white/[0.04] dark:hover:bg-white/[0.08] dark:border-white/5 dark:hover:border-rose-500/30 transition-all text-left group">
+                                    <div class="w-7 h-7 rounded-md bg-gradient-to-br from-green-500 to-emerald-500 flex items-center justify-center flex-shrink-0 shadow-md group-hover:scale-110 transition-transform">
+                                        <i data-lucide="calendar" class="w-3.5 h-3.5 text-white"></i>
+                                    </div>
+                                    <span class="flex-1 min-w-0 text-[11px] font-medium text-slate-800 dark:text-white truncate group-hover:text-rose-600 dark:group-hover:text-rose-200 transition-colors">Holiday List</span>
+                                </button>
+                                <button class="flex items-center gap-2 px-2 py-1.5 rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200 hover:border-rose-500/40 dark:bg-white/[0.04] dark:hover:bg-white/[0.08] dark:border-white/5 dark:hover:border-rose-500/30 transition-all text-left group">
+                                    <div class="w-7 h-7 rounded-md bg-gradient-to-br from-yellow-500 to-orange-500 flex items-center justify-center flex-shrink-0 shadow-md group-hover:scale-110 transition-transform">
+                                        <i data-lucide="award" class="w-3.5 h-3.5 text-white"></i>
+                                    </div>
+                                    <span class="flex-1 min-w-0 text-[11px] font-medium text-slate-800 dark:text-white truncate group-hover:text-rose-600 dark:group-hover:text-rose-200 transition-colors">Employee of the Month</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="relative bg-white dark:bg-slate-900/60 backdrop-blur-xl rounded-2xl shadow-[0_2px_16px_rgba(0,0,0,0.06)] dark:shadow-[0_2px_16px_rgba(0,0,0,0.35)] border border-slate-200 dark:border-white/10 flex flex-col overflow-hidden flex-1 min-h-0">
+                            <div class="absolute -bottom-10 -left-8 w-36 h-36 bg-violet-500/15 dark:bg-violet-500/25 rounded-full blur-3xl pointer-events-none"></div>
+                            <div class="absolute -top-10 -right-8 w-32 h-32 bg-fuchsia-500/10 dark:bg-fuchsia-500/15 rounded-full blur-3xl pointer-events-none"></div>
+                            <div class="relative flex items-center gap-2.5 px-3.5 pt-3 pb-2 flex-shrink-0">
+                                <i data-lucide="calendar" class="w-3.5 h-3.5 text-violet-600 dark:text-violet-300"></i>
+                                <span class="text-[10px] font-semibold uppercase tracking-widest text-violet-600 dark:text-violet-300">Upcoming</span>
+                                <span class="text-[11px] text-slate-400 dark:text-white/40">· 3 events</span>
+                                <a href="#" class="ml-auto text-[11px] font-medium text-slate-500 dark:text-white/50 hover:text-slate-900 dark:hover:text-white transition-colors inline-flex items-center gap-0.5">
+                                    All <i data-lucide="arrow-up-right" class="w-3 h-3"></i>
+                                </a>
+                            </div>
+
+                            <div class="flex-1 min-h-0 px-3 pb-3 flex flex-col gap-1.5 relative">
+                                <div class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200 hover:border-violet-500/40 dark:bg-white/[0.04] dark:hover:bg-white/[0.08] dark:border-white/5 dark:hover:border-violet-500/30 transition-all cursor-pointer group flex-1 min-h-0">
+                                    <div class="w-8 h-8 rounded-lg flex flex-col items-center justify-center flex-shrink-0 shadow-md ring-1 ring-white/10" style="background: linear-gradient(135deg, #e31837, #e31837cc);">
+                                        <span class="text-white text-[11px] font-semibold leading-none">14</span>
+                                        <span class="text-white/85 text-[7px] tracking-widest mt-0.5 font-medium">FEB</span>
+                                    </div>
+                                    <p class="flex-1 min-w-0 text-xs font-medium text-slate-800 dark:text-white/85 truncate group-hover:text-slate-900 dark:group-hover:text-white transition-colors">Product Roadmap Review</p>
+                                    <span class="text-[10px] text-slate-400 dark:text-white/40 font-mono flex-shrink-0">10:00 AM</span>
+                                </div>
+                                <div class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200 hover:border-violet-500/40 dark:bg-white/[0.04] dark:hover:bg-white/[0.08] dark:border-white/5 dark:hover:border-violet-500/30 transition-all cursor-pointer group flex-1 min-h-0">
+                                    <div class="w-8 h-8 rounded-lg flex flex-col items-center justify-center flex-shrink-0 shadow-md ring-1 ring-white/10" style="background: linear-gradient(135deg, #4f46e5, #4f46e5cc);">
+                                        <span class="text-white text-[11px] font-semibold leading-none">18</span>
+                                        <span class="text-white/85 text-[7px] tracking-widest mt-0.5 font-medium">FEB</span>
+                                    </div>
+                                    <p class="flex-1 min-w-0 text-xs font-medium text-slate-800 dark:text-white/85 truncate group-hover:text-slate-900 dark:group-hover:text-white transition-colors">Regional Dealer Meet</p>
+                                    <span class="text-[10px] text-slate-400 dark:text-white/40 font-mono flex-shrink-0">02:00 PM</span>
+                                </div>
+                                <div class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200 hover:border-violet-500/40 dark:bg-white/[0.04] dark:hover:bg-white/[0.08] dark:border-white/5 dark:hover:border-violet-500/30 transition-all cursor-pointer group flex-1 min-h-0">
+                                    <div class="w-8 h-8 rounded-lg flex flex-col items-center justify-center flex-shrink-0 shadow-md ring-1 ring-white/10" style="background: linear-gradient(135deg, #f59e0b, #f59e0bcc);">
+                                        <span class="text-white text-[11px] font-semibold leading-none">23</span>
+                                        <span class="text-white/85 text-[7px] tracking-widest mt-0.5 font-medium">FEB</span>
+                                    </div>
+                                    <p class="flex-1 min-w-0 text-xs font-medium text-slate-800 dark:text-white/85 truncate group-hover:text-slate-900 dark:group-hover:text-white transition-colors">Annual Recognition Gala</p>
+                                    <span class="text-[10px] text-slate-400 dark:text-white/40 font-mono flex-shrink-0">06:30 PM</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <footer class="border-t border-slate-200 bg-white/80 dark:border-white/5 dark:bg-slate-950/60 backdrop-blur-xl transition-colors">
+            <div class="px-6 lg:px-8 py-3">
+                <div class="flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-slate-500 dark:text-white/50">
+                    <div class="flex items-center gap-2">
+                        <div class="w-1 h-4 bg-[#e31837]"></div>
+                        <p>© 2026 Mahindra &amp; Mahindra Ltd. All rights reserved.</p>
+                    </div>
+                    <div class="flex items-center gap-6">
+                        <a href="#" class="hover:text-slate-900 dark:hover:text-white transition-colors">Privacy</a>
+                        <a href="#" class="hover:text-slate-900 dark:hover:text-white transition-colors">Terms</a>
+                        <a href="#" class="hover:text-slate-900 dark:hover:text-white transition-colors">Help</a>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="~/js/end_user_session.js"></script>
+    <script src="~/mdarpan_bot/AIChatBot.js"></script>
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="~/assets/js/app6.0.js"></script>
+    <script src="~/assets/js/dashboard6.0.js"></script>
+</body>
+
+    
+</html>
